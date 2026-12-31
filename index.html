@@ -1,461 +1,168 @@
 <!DOCTYPE html>
 <html lang="km">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year 2027 ❤️</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #3b0764 0%, #4c0519 55%, #090510 100%);
-      color: #fff1f5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 14px 104px;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    #bgCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .city-glow {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      height: 120px;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(to top, rgba(225, 29, 72, 0.24), rgba(147, 51, 234, 0.08), transparent);
-    }
-    .cityscape {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      height: 185px;
-      z-index: 1;
-      pointer-events: none;
-      filter: drop-shadow(0 -8px 24px rgba(244, 63, 94, 0.25));
-    }
-    .cityscape svg { width: 100%; height: 100%; display: block; }
-    .win-gold { animation: winBlink 2.6s ease-in-out infinite; }
-    .win-pink { animation: winBlink 3.4s ease-in-out infinite 1s; }
-    .win-purple { animation: winBlink 4s ease-in-out infinite 1.8s; }
-    @keyframes winBlink {
-      0%, 100% { opacity: 0.28; }
-      50% { opacity: 0.95; }
-    }
-
-    .app {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 340px;
-      background: rgba(24, 10, 38, 0.56);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(244, 114, 182, 0.35);
-    }
-
-    .screen { display: none; }
-    .screen.active { display: block; animation: fade .28s ease; }
-    @keyframes fade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    .heart-top { text-align: center; font-size: 24px; margin-bottom: 6px; }
-    .hny-badge {
-      margin: 0 auto 10px; padding: 12px 14px; border-radius: 18px; text-align: center;
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(225, 29, 72, 0.35));
-      border: 1.5px solid rgba(251, 113, 133, 0.55);
-      box-shadow: 0 0 20px rgba(225, 29, 72, 0.25);
-    }
-    .hny-badge .year { font-size: 12px; font-weight: 700; color: #fde047; letter-spacing: 1px; }
-    .hny-badge .hny-text { font-size: 21px; font-weight: 900; color: #fff; margin-top: 2px; }
-    .hint { text-align: center; font-size: 12px; color: #fbcfe8; margin-bottom: 8px; }
-    .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
-    .dot {
-      width: 11px; height: 11px; border-radius: 50%;
-      border: 2px solid #fb7185; background: transparent; transition: .15s;
-    }
-    .dot.filled { background: #f43f5e; box-shadow: 0 0 10px #fb7185; }
-    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .key {
-      padding: 11px 0; border-radius: 13px;
-      border: 1px solid rgba(244, 114, 182, 0.25);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff1f5; font-size: 17px; font-weight: 700; cursor: pointer;
-      transition: transform .12s ease, background .15s ease;
-    }
-    .key:active { transform: scale(0.92); background: rgba(225, 29, 72, 0.42); }
-    .err { text-align: center; color: #fda4af; font-size: 12px; min-height: 18px; margin-top: 6px; }
-
-    .title { text-align: center; font-size: 18px; font-weight: 800; color: #fde047; }
-    .sub { text-align: center; font-size: 12px; color: #f5d0fe; margin: 3px 0 12px; }
-    .grid-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .menu-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(244, 114, 182, 0.35);
-      border-radius: 16px; padding: 15px 10px; text-align: center; cursor: pointer;
-      font-weight: 700; font-size: 14px; transition: transform .14s ease;
-    }
-    .menu-card:active { transform: scale(0.95); }
-    .menu-card span { display: block; font-size: 25px; margin-bottom: 4px; }
-
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .btn-back {
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      background: rgba(190, 24, 93, 0.35);
-      color: #fff1f5; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-
-    /* Music player */
-    .player-box {
-      background: linear-gradient(145deg, rgba(147, 51, 234, 0.25), rgba(225, 29, 72, 0.25));
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      border-radius: 16px; padding: 12px; margin-bottom: 10px;
-    }
-    .player-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .player-title { font-size: 13px; font-weight: 800; color: #fde047; }
-    .btn-play {
-      border: none; border-radius: 999px; padding: 7px 14px;
-      background: linear-gradient(90deg, #ec4899, #f43f5e);
-      color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-    .progress-wrap {
-      width: 100%; height: 6px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-top: 10px;
-    }
-    .progress-bar {
-      width: 0%; height: 100%;
-      background: linear-gradient(90deg, #fde047, #fb7185);
-      transition: width .2s linear;
-    }
-    .player-time {
-      display: flex; justify-content: space-between;
-      font-size: 11px; color: #fbcfe8; margin-top: 5px;
-    }
-
-    .track {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08); margin-bottom: 7px; cursor: pointer; font-size: 13px;
-    }
-    .track.active { background: rgba(225, 29, 72, 0.45); font-weight: 700; border: 1px solid #fda4af; }
-
-    .letter-box {
-      background: rgba(15, 6, 26, 0.55); border: 1px solid rgba(244, 114, 182, 0.3);
-      border-radius: 16px; padding: 14px; min-height: 180px; line-height: 1.8; font-size: 14px;
-      white-space: pre-line;
-    }
-    .photo-stage {
-      border-radius: 16px; overflow: hidden; background: rgba(88, 28, 135, 0.35);
-      aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
-    }
-    .photo-stage img { width: 100%; height: 100%; object-fit: cover; }
-    .nav-row { display: flex; justify-content: space-between; margin-top: 10px; }
-    .cake-wrap { text-align: center; padding: 10px 0; }
-    .cake {
-      width: 136px; height: 106px; margin: 10px auto; border-radius: 18px;
-      background: linear-gradient(135deg, #9333ea, #e11d48);
-      display: flex; align-items: center; justify-content: center; font-size: 40px;
-      animation: spinCake 7s linear infinite;
-    }
-    @keyframes spinCake { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Love Letter 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#f8cbd8;--deep:#d95e86;--ink:#694452;--paper:#fff9fb}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'Kantumruy Pro',sans-serif;background:linear-gradient(135deg,#ffe8ef,#f8cddd 48%,#fcecf2);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px}
+.wrap{width:min(960px,92%);margin:auto;padding:34px 0 70px;position:relative}
+header{text-align:center;padding:28px 10px 34px}
+.kicker{letter-spacing:3px;text-transform:uppercase;font:600 11px 'Playfair Display',serif;color:#bd6d89}
+h1{font:600 clamp(32px,7vw,56px) 'Playfair Display',serif;margin:10px 0;color:#a94e70}
+header p{margin:0;color:#956477}
+.card{background:#fff9fbeF;border:1px solid #fff;box-shadow:0 16px 45px #a95e7a20;border-radius:24px;padding:24px;margin:18px 0;backdrop-filter:blur(8px)}
+.section-title{font:600 24px 'Playfair Display',serif;color:#ae5474;margin:0 0 16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.photo{height:300px;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#f4b6ca,#fff0f5);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo:after{content:"";position:absolute;inset:0;border:7px solid #ffffff55;border-radius:18px;pointer-events:none}
+.hero-copy{text-align:center;padding:12px}
+.hero-copy .heart{font-size:38px;animation:pulse 1.4s infinite}
+.hero-copy h2{font:600 29px 'Playfair Display',serif;color:#ad5274}
+.hero-copy p{line-height:1.9}
+.btn{border:0;background:linear-gradient(135deg,#e985a6,#cf5c84);color:white;padding:12px 22px;border-radius:30px;font:600 14px 'Kantumruy Pro';cursor:pointer;box-shadow:0 7px 18px #d66d912e;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{height:170px;border-radius:15px;overflow:hidden;background:#f4c5d4}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tile:hover img{transform:scale(1.07)}
+.calendar{max-width:420px;margin:auto;text-align:center}
+.month{font:600 22px 'Playfair Display';margin-bottom:14px;color:#ad5274}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days span{padding:9px 0;border-radius:10px;font-size:13px}
+.days .head{font-weight:700;color:#c16a89}
+.days .special{background:#e985a6;color:white;position:relative}
+.days .special:after{content:"♥";font-size:9px;position:absolute;right:2px;top:0}
+.envelope-area{text-align:center;padding:12px}
+.envelope{width:210px;height:140px;margin:24px auto 12px;background:#ef9db8;position:relative;border-radius:8px;cursor:pointer;box-shadow:0 12px 24px #a85b7628;transition:.3s}
+.envelope:before{content:"";position:absolute;inset:0;background:#f5b7ca;clip-path:polygon(0 0,100% 0,50% 62%);z-index:2;transition:.5s;transform-origin:top}
+.envelope:after{content:"♥";position:absolute;z-index:3;left:calc(50% - 14px);top:48px;color:white;font-size:28px}
+.envelope.open:before{transform:rotateX(180deg);opacity:.25}
+.letter{display:none;text-align:left;max-width:620px;margin:18px auto 0;background:white;padding:25px 26px;border-radius:16px;line-height:2;box-shadow:0 10px 30px #a85b761c;white-space:pre-wrap}
+.letter.show{display:block;animation:rise .6s ease}
+.letter h3{text-align:center;color:#b45b7d;font:600 25px 'Playfair Display'}
+.carousel-wrap{perspective:900px;height:290px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.carousel{width:145px;height:195px;position:relative;transform-style:preserve-3d;animation:spin 22s linear infinite}
+.carousel:hover{animation-play-state:paused}
+.carousel figure{position:absolute;width:145px;height:195px;margin:0;border:5px solid white;border-radius:12px;overflow:hidden;box-shadow:0 10px 25px #71384a35;backface-visibility:hidden}
+.carousel img{width:100%;height:100%;object-fit:cover}
+.carousel figure:nth-child(1){transform:rotateY(0deg) translateZ(210px)}
+.carousel figure:nth-child(2){transform:rotateY(60deg) translateZ(210px)}
+.carousel figure:nth-child(3){transform:rotateY(120deg) translateZ(210px)}
+.carousel figure:nth-child(4){transform:rotateY(180deg) translateZ(210px)}
+.carousel figure:nth-child(5){transform:rotateY(240deg) translateZ(210px)}
+.carousel figure:nth-child(6){transform:rotateY(300deg) translateZ(210px)}
+footer{text-align:center;padding:25px 10px;color:#9e6479;font-size:13px}
+.float{position:fixed;bottom:-30px;color:#e783a4;opacity:.6;pointer-events:none;animation:floatUp linear forwards;z-index:0}
+@keyframes pulse{50%{transform:scale(1.2)}}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.photo{height:260px}.grid{grid-template-columns:repeat(2,1fr)}.tile{height:145px}.card{padding:18px}.carousel figure{transform-origin:center}}
+</style>
 </head>
 <body>
-  <canvas id="bgCanvas"></canvas>
-  <div class="city-glow" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+ <div class="kicker">A LITTLE WEBSITE MADE WITH LOVE</div>
+ <h1>For Someone Special ♡</h1>
+ <p>មានរឿងតូចៗមួយចំនួនដែលខ្ញុំចង់ប្រាប់អ្នក...</p>
+</header>
 
-  <div class="cityscape" aria-hidden="true">
-    <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
-      <path fill="#0b0414" d="M0 200V125h44V88h36v38h28V66h56v62h24V96h46v34h32V48h62v84h24V90h46v44h36V62h58v74h28V84h50v54h34V40h72v100h24V94h48v46h32V74h62v68h36V104h46v96z"/>
-      <rect x="366" y="20" width="4" height="30" fill="#fb7185" opacity="0.85"/>
-      <rect x="782" y="10" width="4" height="32" fill="#fde047" opacity="0.9"/>
-      <g class="win-gold" fill="#fde047">
-        <rect x="54" y="100" width="6" height="8" rx="1"/><rect x="66" y="114" width="6" height="8" rx="1"/>
-        <rect x="122" y="80" width="7" height="9" rx="1"/><rect x="138" y="96" width="7" height="9" rx="1"/>
-        <rect x="334" y="64" width="7" height="9" rx="1"/><rect x="352" y="82" width="7" height="9" rx="1"/><rect x="368" y="102" width="7" height="9" rx="1"/>
-        <rect x="562" y="78" width="6" height="8" rx="1"/><rect x="580" y="98" width="6" height="8" rx="1"/>
-        <rect x="752" y="56" width="7" height="9" rx="1"/><rect x="772" y="76" width="7" height="9" rx="1"/><rect x="790" y="98" width="7" height="9" rx="1"/>
-        <rect x="946" y="88" width="6" height="8" rx="1"/><rect x="968" y="108" width="6" height="8" rx="1"/>
-      </g>
-      <g class="win-pink" fill="#fb7185">
-        <rect x="130" y="112" width="7" height="8" rx="1"/><rect x="344" y="118" width="7" height="8" rx="1"/>
-        <rect x="570" y="116" width="6" height="8" rx="1"/><rect x="762" y="116" width="7" height="8" rx="1"/>
-        <rect x="1090" y="118" width="7" height="8" rx="1"/>
-      </g>
-      <g class="win-purple" fill="#e879f9">
-        <rect x="60" y="136" width="6" height="7" rx="1"/><rect x="260" y="106" width="6" height="7" rx="1"/>
-        <rect x="476" y="108" width="6" height="7" rx="1"/><rect x="890" y="114" width="6" height="7" rx="1"/>
-      </g>
-    </svg>
+<section class="card hero">
+ <div class="photo"><img src="photos/photo1.jpg" alt="Our favorite memory"></div>
+ <div class="hero-copy">
+  <div class="heart">💗</div>
+  <h2>You're My Favorite Person</h2>
+  <p>អរគុណដែលបានក្លាយជាផ្នែកដ៏ស្រស់ស្អាតមួយក្នុងជីវិតខ្ញុំ។ សូមឱ្យអ្នកញញឹមបានច្រើនរាល់ថ្ងៃ។</p>
+  <button class="btn" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">Open my little surprise</button>
+ </div>
+</section>
+
+<section class="card">
+ <h2 class="section-title">Our Little Memories ✨</h2>
+ <div class="grid">
+  <div class="tile"><img src="photos/photo2.jpg" alt="Memory 2"></div>
+  <div class="tile"><img src="photos/photo3.jpg" alt="Memory 3"></div>
+  <div class="tile"><img src="photos/photo4.jpg" alt="Memory 4"></div>
+  <div class="tile"><img src="photos/photo5.jpg" alt="Memory 5"></div>
+  <div class="tile"><img src="photos/photo6.jpg" alt="Memory 6"></div>
+  <div class="tile"><img src="photos/photo7.jpg" alt="Memory 7"></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2 class="section-title" style="text-align:center">A Day To Remember ♡</h2>
+ <div class="calendar">
+  <div class="month" id="month-title">December 2026</div>
+  <div class="days" id="calendar-days"></div>
+  <p style="font-size:13px">ថ្ងៃពិសេសរបស់យើងត្រូវបានសម្គាល់ដោយបេះដូង 💗</p>
+ </div>
+</section>
+
+<section class="card" id="letter-section">
+ <h2 class="section-title" style="text-align:center">A Letter For You 💌</h2>
+ <div class="envelope-area">
+  <p>ចុចលើសំបុត្រដើម្បីបើកសាររបស់ខ្ញុំ</p>
+  <div class="envelope" id="envelope" onclick="openLetter()" role="button" aria-label="Open letter"></div>
+  <button class="btn" onclick="openLetter()">បើកសំបុត្រ 💗</button>
+  <div class="letter" id="letter">
+   <h3>To My Special Person</h3>
+   <p id="typed"></p>
+   <p style="text-align:right;color:#b45b7d">With love, ❤️</p>
   </div>
+ </div>
+</section>
 
-  <div class="app">
-    <!-- 1. LOCK SCREEN -->
-    <section id="lock" class="screen active">
-      <div class="heart-top">💗</div>
-      <div class="hny-badge">
-        <div class="year">2027 ✨</div>
-        <div class="hny-text">Happy New Year</div>
-      </div>
-      <div class="hint">ពាក្យសម្ងាត់ (Hint): <strong>2027</strong></div>
-      <div class="dots" id="dots"></div>
-      <div class="keypad" id="keypad"></div>
-      <div class="err" id="err"></div>
-    </section>
-
-    <!-- 2. MENU -->
-    <section id="menu" class="screen">
-      <div class="title">Happy New Year 2027 ✨</div>
-      <div class="sub">កាដូពិសេសសម្រាប់មនុស្សជាទីស្រឡាញ់</div>
-      <div class="grid-menu">
-        <div class="menu-card" onclick="openView('music')"><span>🎵</span>ចម្រៀង</div>
-        <div class="menu-card" onclick="openView('letter')"><span>💌</span>សំបុត្រ</div>
-        <div class="menu-card" onclick="openView('gallery')"><span>🖼️</span>រូបភាព</div>
-        <div class="menu-card" onclick="openView('gift')"><span>🎂</span>កាដូ</div>
-      </div>
-    </section>
-
-    <!-- 3. MUSIC -->
-    <section id="music" class="screen">
-      <div class="top-bar">
-        <button class="btn-back" onclick="openView('menu')">← ត្រឡប់</button>
-        <strong>បញ្ជីបទចម្រៀង</strong>
-      </div>
-      <div class="player-box">
-        <div class="player-top">
-          <div class="player-title" id="nowPlaying">ជ្រើសរើសបទចម្រៀង</div>
-          <button class="btn-play" id="btnPlay" onclick="togglePlay()">▶ Play</button>
-        </div>
-        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-        <div class="player-time">
-          <span id="curTime">0:00</span>
-          <span id="durTime">0:00</span>
-        </div>
-      </div>
-      <div id="trackList"></div>
-      <audio id="audioPlayer" preload="none"></audio>
-    </section>
-
-    <!-- 4. LETTER -->
-    <section id="letter" class="screen">
-      <div class="top-bar">
-        <button class="btn-back" onclick="openView('menu')">← ត្រឡប់</button>
-        <strong>សំបុត្រពីចិត្ត</strong>
-      </div>
-      <div class="letter-box" id="letterText"></div>
-    </section>
-
-    <!-- 5. GALLERY -->
-    <section id="gallery" class="screen">
-      <div class="top-bar">
-        <button class="btn-back" onclick="openView('menu')">← ត្រឡប់</button>
-        <strong id="photoCounter">1 / 3</strong>
-      </div>
-      <div class="photo-stage">
-        <img id="slideImg" src="" alt="" onerror="this.style.display='none'; document.getElementById('slideFallback').style.display='block';" />
-        <div id="slideFallback" style="display:none; text-align:center; padding:14px;">
-          <div style="font-size:40px;">📸</div>
-          <p style="margin-top:6px; font-size:12px;">ដាក់ Link រូបភាពក្នុង <code>PHOTOS</code></p>
-        </div>
-      </div>
-      <div class="nav-row">
-        <button class="btn-back" onclick="prevPhoto()">← មុន</button>
-        <button class="btn-back" onclick="nextPhoto()">បន្ទាប់ →</button>
-      </div>
-    </section>
-
-    <!-- 6. GIFT -->
-    <section id="gift" class="screen">
-      <div class="top-bar">
-        <button class="btn-back" onclick="openView('menu')">← ត្រឡប់</button>
-        <strong>កាដូឆ្លងឆ្នាំ</strong>
-      </div>
-      <div class="cake-wrap">
-        <div class="cake">🎂</div>
-        <h3>Happy New Year 2027 ❤️</h3>
-        <p style="margin-top:6px; font-size:13px; line-height:1.65; color:#ffe4e6;">
-          សូមឱ្យឆ្នាំថ្មីនេះ នាំមកនូវស្នាមញញឹម សុខភាពល្អ និងក្តីស្រឡាញ់កាន់តែជ្រាលជ្រៅសម្រាប់យើងទាំងពីរ។
-        </p>
-      </div>
-    </section>
+<section class="card">
+ <h2 class="section-title" style="text-align:center">Memories Around Us 🌸</h2>
+ <p style="text-align:center;font-size:13px">រូបថតតូចៗដែលវិលជុំវិញអនុស្សាវរីយ៍របស់យើង</p>
+ <div class="carousel-wrap">
+  <div class="carousel">
+   <figure><img src="photos/photo1.jpg" alt="Memory"></figure>
+   <figure><img src="photos/photo2.jpg" alt="Memory"></figure>
+   <figure><img src="photos/photo3.jpg" alt="Memory"></figure>
+   <figure><img src="photos/photo4.jpg" alt="Memory"></figure>
+   <figure><img src="photos/photo5.jpg" alt="Memory"></figure>
+   <figure><img src="photos/photo6.jpg" alt="Memory"></figure>
   </div>
+ </div>
+</section>
+<footer>Made with care, just for you <span style="color:#d95e86">♥</span></footer>
+</div>
+<script>
+/* កែថ្ងៃខែឆ្នាំពិសេសនៅទីនេះ */
+const specialDate = {year:2026, month:12, day:31}; // month: 1-12
+const letterText = `ខ្ញុំមិនដឹងថាត្រូវចាប់ផ្តើមនិយាយពីណាទេ ប៉ុន្តែខ្ញុំចង់ឱ្យអ្នកដឹងថា អ្នកមានន័យសម្រាប់ខ្ញុំខ្លាំងណាស់។
 
-  <script>
-    const PIN = "2027";
-    // ដាក់ src: "./song1.mp3" ឬ URL MP3 បើមាន; បើទុកទទេ "" វានឹងចាក់ភ្លេង chime ស្វ័យប្រវត្តិ
-    const TRACKS = [
-      { title: "បទទី ១ — ស្នេហ៍ស្មោះឆ្នាំថ្មី", src: "", notes: [523.25, 659.25, 783.99, 659.25] },
-      { title: "បទទី ២ — នៅក្បែរអូនជានិច្ច", src: "", notes: [440, 554.37, 659.25, 554.37] },
-      { title: "បទទី ៣ — 2027 ជាមួយគ្នា", src: "", notes: [587.33, 739.99, 880, 739.99] }
-    ];
-    const PHOTOS = ["", "", ""];
-    const FULL_LETTER =
-`ជូនចំពោះមនុស្សជាទីស្រឡាញ់របស់បង,
+អរគុណសម្រាប់ស្នាមញញឹម ពេលវេលាល្អៗ និងការយកចិត្តទុកដាក់តូចៗទាំងអស់។ ខ្ញុំសង្ឃឹមថាយើងនឹងបង្កើតអនុស្សាវរីយ៍ល្អៗជាច្រើនទៀត ហើយនៅតែគាំទ្រគ្នាទៅវិញទៅមក។
 
-អរគុណអូនខ្លាំងណាស់ដែលតែងតែនៅក្បែរ និងផ្តល់កម្លាំងចិត្តដល់បង។
-ចូលឆ្នាំ 2027 នេះ បងសូមជូនពរឱ្យអូនមានសុខភាពល្អ ជោគជ័យគ្រប់ភារកិច្ច និងសប្បាយចិត្តជារៀងរាល់ថ្ងៃ។
-
-ស្រឡាញ់អូនជានិច្ច ❤️`;
-
-    // Fireworks + tap burst + hearts
-    const canvas = document.getElementById("bgCanvas");
-    const ctx = canvas.getContext("2d");
-    let sparks = [], hearts = [];
-
-    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    const colors = ["#fde047", "#fb7185", "#e879f9", "#38bdf8", "#4ade80"];
-    function spawnFireworkAt(cx, cy, count = 38, speedMin = 1.8, speedMax = 3.8, life = 68) {
-      for (let i = 0; i < count; i++) {
-        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-        const s = speedMin + Math.random() * (speedMax - speedMin);
-        sparks.push({
-          x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
-          life, maxLife: life, color: colors[i % colors.length], size: 2.1 + Math.random() * 1.4
-        });
-      }
-    }
-    function spawnFirework() { spawnFireworkAt(Math.random() * canvas.width, Math.random() * canvas.height * 0.52 + 30); }
-    window.addEventListener("pointerdown", (e) => spawnFireworkAt(e.clientX, e.clientY, 24, 1.4, 4.4, 46));
-
-    function spawnHeart() {
-      hearts.push({
-        x: Math.random() * canvas.width, y: canvas.height + 20,
-        size: 11 + Math.random() * 10, vy: 0.8 + Math.random() * 1.1,
-        alpha: 0.25 + Math.random() * 0.35, color: Math.random() > 0.5 ? "#fb7185" : "#e879f9"
-      });
-    }
-    function drawHeart(x, y, size, color, alpha) {
-      ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.translate(x, y);
-      ctx.beginPath();
-      ctx.moveTo(0, size * 0.35);
-      ctx.bezierCurveTo(-size * 0.65, -size * 0.25, -size * 1.1, size * 0.55, 0, size * 1.25);
-      ctx.bezierCurveTo(size * 1.1, size * 0.55, size * 0.65, -size * 0.25, 0, size * 0.35);
-      ctx.fill(); ctx.restore();
-    }
-    function animateBg() {
-      ctx.fillStyle = "rgba(14, 5, 24, 0.22)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      sparks = sparks.filter(p => p.life > 0);
-      for (const p of sparks) {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.vx *= 0.985; p.life--;
-        ctx.save(); ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-        ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 8;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      }
-      hearts = hearts.filter(h => h.y > -30);
-      for (const h of hearts) { h.y -= h.vy; drawHeart(h.x, h.y, h.size, h.color, h.alpha); }
-      requestAnimationFrame(animateBg);
-    }
-    spawnFirework(); spawnHeart();
-    setInterval(spawnFirework, 1200); setInterval(spawnHeart, 1500); animateBg();
-
-    // PIN
-    let entered = "";
-    const dotsEl = document.getElementById("dots"), keypadEl = document.getElementById("keypad"), errEl = document.getElementById("err");
-    function renderDots() {
-      dotsEl.innerHTML = "";
-      for (let i = 0; i < PIN.length; i++) {
-        const d = document.createElement("div");
-        d.className = "dot" + (i < entered.length ? " filled" : "");
-        dotsEl.appendChild(d);
-      }
-    }
-    function renderKeypad() {
-      const keys = ["1","2","3","4","5","6","7","8","9","C","0","⌫"];
-      keypadEl.innerHTML = "";
-      keys.forEach(k => {
-        const b = document.createElement("button");
-        b.className = "key"; b.textContent = k; b.onclick = () => pressKey(k);
-        keypadEl.appendChild(b);
-      });
-    }
-    function pressKey(k) {
-      errEl.textContent = "";
-      if (k === "C") entered = "";
-      else if (k === "⌫") entered = entered.slice(0, -1);
-      else if (entered.length < PIN.length) entered += k;
-      renderDots();
-      if (entered.length === PIN.length) {
-        if (entered === PIN) { for (let i = 0; i < 3; i++) setTimeout(spawnFirework, i * 200); openView("menu"); }
-        else { errEl.textContent = "លេខសម្ងាត់មិនត្រឹមត្រូវទេ (សាក 2027)"; setTimeout(() => { entered = ""; renderDots(); }, 450); }
-      }
-    }
-    function openView(id) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      if (id === "letter") startTypewriter();
-    }
-
-    // Music player (real MP3 + fallback WebAudio melody)
-    const audioEl = document.getElementById("audioPlayer");
-    const btnPlay = document.getElementById("btnPlay");
-    const progressBar = document.getElementById("progressBar");
-    const curTimeEl = document.getElementById("curTime");
-    const durTimeEl = document.getElementById("durTime");
-    let currentTrackIdx = 0, isPlaying = false, synthTimer = null, synthSec = 0, audioCtx = null;
-
-    function fmtTime(sec) {
-      const s = Math.max(0, Math.floor(sec || 0));
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-    }
-    function playTone(freq) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine"; osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.45);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.46);
-    }
-    function stopSynth() { clearInterval(synthTimer); synthTimer = null; }
-
-    function selectTrack(idx, autoPlay = true) {
-      currentTrackIdx = idx;
-      const track = TRACKS[idx];
-      document.querySelectorAll(".track").forEach((t, i) => t.classList.toggle("active", i === idx));
-      document.getElementById("nowPlaying").textContent = track.title;
-      stopSynth(); audioEl.pause();
-
-      if (track.src) {
-        audioEl.src = track.src;
-        if (autoPlay) audioEl.play().catch(() => {});
-      } else {
-        audioEl.removeAttribute("src");
-        synthSec = 0;
-        durTimeEl.textContent = "1:00";
-        if (autoPlay) startSynth(track.notes);
-      }
-      updatePlayUI(autoPlay);
-    }
-    function startSynth(notes) {
-      let step = 0;
-      playTone(notes[0]);
-      synthTimer = setInterval(() => {
-        synthSec += 0.5;
-        step++;
-        playTone(notes[step % notes.length]);
-        const pct = Math.min(100, (synthSec / 60) * 100);
-        progressBar.style.width = pct + "%";
-        curTimeEl.textContent = fmtTime(synthSec);
-        if (synthSec >= 60)
+សូមឱ្យអ្នកមានសុភមង្គល និងជួបតែរឿងល្អៗ។ 💗`;
+let opened=false, timer=null;
+function openLetter(){
+ const env=document.getElementById('envelope'), box=document.getElementById('letter'), out=document.getElementById('typed');
+ env.classList.add('open'); box.classList.add('show');
+ if(opened)return; opened=true; let i=0;
+ function type(){if(i<letterText.length){out.textContent+=letterText.charAt(i++);timer=setTimeout(type,38)}}
+ type();
+}
+function buildCalendar(){
+ const y=specialDate.year,m=specialDate.month-1, first=new Date(y,m,1).getDay(), total=new Date(y,m+1,0).getDate();
+ document.getElementById('month-title').textContent=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; const el=document.getElementById('calendar-days');
+ names.forEach(n=>{let s=document.createElement('span');s.className='head';s.textContent=n;el.appendChild(s)});
+ for(let i=0;i<first;i++)el.appendChild(document.createElement('span'));
+ for(let d=1;d<=total;d++){let s=document.createElement('span');s.textContent=d;if(d===specialDate.day)s.className='special';el.appendChild(s)}
+}
+buildCalendar();
+function floatHeart(){const h=document.createElement('div');h.className='float';h.textContent=['♥','♡','✦','💗'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*20)+'px';h.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),14000)}
+setInterval(floatHeart,900);
+document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.style.display='none';img.parentElement.style.background='linear-gradient(135deg,#f2b5ca,#fff0f5)'}));
+</script>
+</body>
+</html>
