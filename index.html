@@ -15,7 +15,6 @@ body{
 }
 #bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
-/* Brighter night city skyline with glowing windows */
 .city-bg{
   position:fixed;left:0;right:0;bottom:0;height:min(38vh,290px);
   z-index:1;pointer-events:none;
@@ -26,14 +25,11 @@ body{
 .win-blink:nth-child(2n){animation-delay:1s}
 @keyframes winPulse{0%,100%{opacity:.42}50%{opacity:1}}
 
-/* Hearts rising continuously from bottom to top */
 .heart-lane{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .rise-heart{
-  position:absolute;bottom:-36px;
-  color:#ff8fab;
+  position:absolute;bottom:-36px;color:#ff8fab;
   text-shadow:0 0 10px rgba(251,113,133,.85),0 0 20px rgba(232,121,249,.65);
-  animation:riseContinuous linear infinite;
-  opacity:0;
+  animation:riseContinuous linear infinite;opacity:0;
 }
 @keyframes riseContinuous{
   0%{transform:translateY(0) translateX(0) scale(.85);opacity:0}
@@ -45,14 +41,8 @@ body{
 
 .wrap{width:min(960px,92%);margin:auto;padding:34px 0 90px;position:relative;z-index:2}
 header{text-align:center;padding:28px 10px 34px}
-.kicker{
-  letter-spacing:3px;text-transform:uppercase;font:600 11px 'Playfair Display',serif;
-  color:#fde047;text-shadow:0 0 12px rgba(253,224,71,.65)
-}
-h1{
-  font:600 clamp(32px,7vw,56px) 'Playfair Display',serif;margin:10px 0;
-  color:#fff;text-shadow:0 0 14px rgba(244,114,182,.9),0 0 32px rgba(225,29,72,.65)
-}
+.kicker{letter-spacing:3px;text-transform:uppercase;font:600 11px 'Playfair Display',serif;color:#fde047;text-shadow:0 0 12px rgba(253,224,71,.65)}
+h1{font:600 clamp(32px,7vw,56px) 'Playfair Display',serif;margin:10px 0;color:#fff;text-shadow:0 0 14px rgba(244,114,182,.9),0 0 32px rgba(225,29,72,.65)}
 header p{margin:0;color:#ffe4e6;text-shadow:0 0 10px rgba(251,113,133,.5)}
 
 .card{
@@ -60,27 +50,20 @@ header p{margin:0;color:#ffe4e6;text-shadow:0 0 10px rgba(251,113,133,.5)}
   box-shadow:0 16px 42px rgba(15,4,25,.38),0 0 22px rgba(236,72,153,.18);
   border-radius:24px;padding:24px;margin:18px 0;backdrop-filter:blur(10px)
 }
-.section-title{
-  font:600 24px 'Playfair Display',serif;color:#fde047;margin:0 0 16px;
-  text-shadow:0 0 12px rgba(253,224,71,.55),0 0 22px rgba(244,114,182,.45)
-}
+.section-title{font:600 24px 'Playfair Display',serif;color:#fde047;margin:0 0 16px;text-shadow:0 0 12px rgba(253,224,71,.55),0 0 22px rgba(244,114,182,.45)}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
 .photo{height:300px;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#be185d,#6b21a8);position:relative}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .photo:after{content:"";position:absolute;inset:0;border:7px solid rgba(255,255,255,.28);border-radius:18px;pointer-events:none}
 .hero-copy{text-align:center;padding:12px}
 .hero-copy .heart{font-size:38px;animation:pulse 1.4s infinite;filter:drop-shadow(0 0 12px rgba(251,113,133,.8))}
 .hero-copy h2{font:600 29px 'Playfair Display',serif;color:#fde047;text-shadow:0 0 14px rgba(253,224,71,.6)}
 .hero-copy p{line-height:1.9;color:#fff1f5;text-shadow:0 0 8px rgba(255,255,255,.25)}
-.btn{
-  border:0;background:linear-gradient(135deg,#f472b6,#e11d48);color:white;
-  padding:12px 22px;border-radius:30px;font:600 14px 'Kantumruy Pro';cursor:pointer;
-  box-shadow:0 0 18px rgba(244,63,94,.55);transition:.2s
-}
+.btn{border:0;background:linear-gradient(135deg,#f472b6,#e11d48);color:white;padding:12px 22px;border-radius:30px;font:600 14px 'Kantumruy Pro';cursor:pointer;box-shadow:0 0 18px rgba(244,63,94,.55);transition:.2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tile{height:170px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#831843,#581c87)}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s}
 .tile:hover img{transform:scale(1.07)}
 .calendar{max-width:420px;margin:auto;text-align:center}
 .month{font:600 22px 'Playfair Display';margin-bottom:14px;color:#fde047;text-shadow:0 0 10px rgba(253,224,71,.5)}
@@ -101,180 +84,7 @@ header p{margin:0;color:#ffe4e6;text-shadow:0 0 10px rgba(251,113,133,.5)}
 .carousel{width:145px;height:195px;position:relative;transform-style:preserve-3d;animation:spin 22s linear infinite}
 .carousel:hover{animation-play-state:paused}
 .carousel figure{position:absolute;width:145px;height:195px;margin:0;border:5px solid rgba(255,255,255,.8);border-radius:12px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.45);backface-visibility:hidden}
-.carousel img{width:100%;height:100%;object-fit:cover}
+.carousel img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .carousel figure:nth-child(1){transform:rotateY(0deg) translateZ(210px)}
 .carousel figure:nth-child(2){transform:rotateY(60deg) translateZ(210px)}
-.carousel figure:nth-child(3){transform:rotateY(120deg) translateZ(210px)}
-.carousel figure:nth-child(4){transform:rotateY(180deg) translateZ(210px)}
-.carousel figure:nth-child(5){transform:rotateY(240deg) translateZ(210px)}
-.carousel figure:nth-child(6){transform:rotateY(300deg) translateZ(210px)}
-footer{text-align:center;padding:25px 10px;color:#fde047;font-size:13px;text-shadow:0 0 10px rgba(253,224,71,.45)}
-@keyframes pulse{50%{transform:scale(1.2)}}
-@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
-@media(max-width:650px){.hero{grid-template-columns:1fr}.photo{height:260px}.grid{grid-template-columns:repeat(2,1fr)}.tile{height:145px}.card{padding:18px}.carousel figure{transform-origin:center}}
-</style>
-</head>
-<body>
-<canvas id="bgCanvas"></canvas>
-
-<!-- Continuous rising small hearts lane -->
-<div class="heart-lane" aria-hidden="true">
-  <span class="rise-heart" style="left:6%;font-size:14px;animation-duration:7.5s;animation-delay:0s;">♥</span>
-  <span class="rise-heart" style="left:16%;font-size:18px;animation-duration:8.2s;animation-delay:-1.2s;">💗</span>
-  <span class="rise-heart" style="left:27%;font-size:13px;animation-duration:6.9s;animation-delay:-2.4s;">♡</span>
-  <span class="rise-heart" style="left:39%;font-size:17px;animation-duration:8.8s;animation-delay:-3.6s;">♥</span>
-  <span class="rise-heart" style="left:51%;font-size:15px;animation-duration:7.2s;animation-delay:-4.8s;">💗</span>
-  <span class="rise-heart" style="left:63%;font-size:19px;animation-duration:8.5s;animation-delay:-6.0s;">♥</span>
-  <span class="rise-heart" style="left:75%;font-size:14px;animation-duration:7.8s;animation-delay:-2.0s;">♡</span>
-  <span class="rise-heart" style="left:86%;font-size:18px;animation-duration:8.4s;animation-delay:-4.2s;">💗</span>
-  <span class="rise-heart" style="left:94%;font-size:13px;animation-duration:7.1s;animation-delay:-5.4s;">♥</span>
-</div>
-
-<!-- Brighter night city skyline with glowing windows -->
-<div class="city-bg" aria-hidden="true">
-  <svg viewBox="0 0 1400 320" preserveAspectRatio="none">
-    <path fill="#1b0729" d="M0 320V215h52V158h44v58h36V122h62v96h34V168h58v52h40V92h72v130h32V148h56v74h42V112h68v112h36V152h64v74h38V74h86v154h38V142h64v86h46V120h76v108h48V166h68v154z"/>
-    <rect x="334" y="42" width="5" height="52" fill="#fde047" opacity=".95"/>
-    <rect x="862" y="20" width="6" height="56" fill="#fb7185" opacity=".95"/>
-    <g class="win-blink" fill="#fde047">
-      <rect x="66" y="176" width="7" height="14" rx="1"/><rect x="148" y="144" width="7" height="18" rx="1"/>
-      <rect x="328" y="116" width="8" height="22" rx="1"/><rect x="524" y="134" width="7" height="16" rx="1"/>
-      <rect x="856" y="94" width="8" height="24" rx="1"/><rect x="1084" y="140" width="7" height="16" rx="1"/>
-    </g>
-    <g class="win-blink" fill="#fb7185">
-      <rect x="164" y="170" width="7" height="14" rx="1"/><rect x="348" y="158" width="7" height="16" rx="1"/>
-      <rect x="688" y="166" width="7" height="14" rx="1"/><rect x="872" y="140" width="7" height="20" rx="1"/>
-      <rect x="1248" y="180" width="7" height="14" rx="1"/>
-    </g>
-    <g class="win-blink" fill="#f0abfc">
-      <rect x="76" y="198" width="6" height="10" rx="1"/><rect x="360" y="192" width="6" height="12" rx="1"/>
-      <rect x="888" y="176" width="6" height="12" rx="1"/><rect x="1102" y="176" width="6" height="12" rx="1"/>
-    </g>
-  </svg>
-</div>
-
-<div class="wrap">
-<header>
- <div class="kicker">A LITTLE WEBSITE MADE WITH LOVE</div>
- <h1>For Someone Special ♡</h1>
- <p>មានរឿងតូចៗមួយចំនួនដែលខ្ញុំចង់ប្រាប់អ្នក...</p>
-</header>
-
-<section class="card hero">
- <div class="photo"><img src="photos/photo1.jpg" alt="Our favorite memory"></div>
- <div class="hero-copy">
-  <div class="heart">💗</div>
-  <h2>You're My Favorite Person</h2>
-  <p>អរគុណដែលបានក្លាយជាផ្នែកដ៏ស្រស់ស្អាតមួយក្នុងជីវិតខ្ញុំ។ សូមឱ្យអ្នកញញឹមបានច្រើនរាល់ថ្ងៃ។</p>
-  <button class="btn" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">Open my little surprise</button>
- </div>
-</section>
-
-<section class="card">
- <h2 class="section-title">Our Little Memories ✨</h2>
- <div class="grid">
-  <div class="tile"><img src="photos/photo2.jpg" alt="Memory 2"></div>
-  <div class="tile"><img src="photos/photo3.jpg" alt="Memory 3"></div>
-  <div class="tile"><img src="photos/photo4.jpg" alt="Memory 4"></div>
-  <div class="tile"><img src="photos/photo5.jpg" alt="Memory 5"></div>
-  <div class="tile"><img src="photos/photo6.jpg" alt="Memory 6"></div>
-  <div class="tile"><img src="photos/photo7.jpg" alt="Memory 7"></div>
- </div>
-</section>
-
-<section class="card">
- <h2 class="section-title" style="text-align:center">A Day To Remember ♡</h2>
- <div class="calendar">
-  <div class="month" id="month-title">December 2026</div>
-  <div class="days" id="calendar-days"></div>
-  <p style="font-size:13px">ថ្ងៃពិសេសរបស់យើងត្រូវបានសម្គាល់ដោយបេះដូង 💗</p>
- </div>
-</section>
-
-<section class="card" id="letter-section">
- <h2 class="section-title" style="text-align:center">A Letter For You 💌</h2>
- <div class="envelope-area">
-  <p>ចុចលើសំបុត្រដើម្បីបើកសាររបស់ខ្ញុំ</p>
-  <div class="envelope" id="envelope" onclick="openLetter()" role="button" aria-label="Open letter"></div>
-  <button class="btn" onclick="openLetter()">បើកសំបុត្រ 💗</button>
-  <div class="letter" id="letter">
-   <h3>To My Special Person</h3>
-   <p id="typed"></p>
-   <p style="text-align:right;color:#fde047">With love, ❤️</p>
-  </div>
- </div>
-</section>
-
-<section class="card">
- <h2 class="section-title" style="text-align:center">Memories Around Us 🌸</h2>
- <p style="text-align:center;font-size:13px">រូបថតតូចៗដែលវិលជុំវិញអនុស្សាវរីយ៍របស់យើង</p>
- <div class="carousel-wrap">
-  <div class="carousel">
-   <figure><img src="photos/photo1.jpg" alt="Memory"></figure>
-   <figure><img src="photos/photo2.jpg" alt="Memory"></figure>
-   <figure><img src="photos/photo3.jpg" alt="Memory"></figure>
-   <figure><img src="photos/photo4.jpg" alt="Memory"></figure>
-   <figure><img src="photos/photo5.jpg" alt="Memory"></figure>
-   <figure><img src="photos/photo6.jpg" alt="Memory"></figure>
-  </div>
- </div>
-</section>
-<footer>Made with care, just for you <span style="color:#fb7185">♥</span></footer>
-</div>
-
-<script>
-const specialDate = {year:2026, month:12, day:31};
-const letterText = `ខ្ញុំមិនដឹងថាត្រូវចាប់ផ្តើមនិយាយពីណាទេ ប៉ុន្តែខ្ញុំចង់ឱ្យអ្នកដឹងថា អ្នកមានន័យសម្រាប់ខ្ញុំខ្លាំងណាស់។
-
-អរគុណសម្រាប់ស្នាមញញឹម ពេលវេលាល្អៗ និងការយកចិត្តទុកដាក់តូចៗទាំងអស់។ ខ្ញុំសង្ឃឹមថាយើងនឹងបង្កើតអនុស្សាវរីយ៍ល្អៗជាច្រើនទៀត ហើយនៅតែគាំទ្រគ្នាទៅវិញទៅមក។
-
-សូមឱ្យអ្នកមានសុភមង្គល និងជួបតែរឿងល្អៗ។ 💗`;
-let opened=false, timer=null;
-function openLetter(){
- const env=document.getElementById('envelope'), box=document.getElementById('letter'), out=document.getElementById('typed');
- env.classList.add('open'); box.classList.add('show');
- if(opened)return; opened=true; let i=0;
- function type(){if(i<letterText.length){out.textContent+=letterText.charAt(i++);timer=setTimeout(type,38)}}
- type();
-}
-function buildCalendar(){
- const y=specialDate.year,m=specialDate.month-1, first=new Date(y,m,1).getDay(), total=new Date(y,m+1,0).getDate();
- document.getElementById('month-title').textContent=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
- const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; const el=document.getElementById('calendar-days');
- names.forEach(n=>{let s=document.createElement('span');s.className='head';s.textContent=n;el.appendChild(s)});
- for(let i=0;i<first;i++)el.appendChild(document.createElement('span'));
- for(let d=1;d<=total;d++){let s=document.createElement('span');s.textContent=d;if(d===specialDate.day)s.className='special';el.appendChild(s)}
-}
-buildCalendar();
-
-// Brighter fireworks background
-const canvas=document.getElementById('bgCanvas'), ctx=canvas.getContext('2d');
-let sparks=[];
-function resizeBg(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
-window.addEventListener('resize',resizeBg);resizeBg();
-const fwColors=['#fde047','#fb7185','#e879f9','#f43f5e','#38bdf8'];
-function burst(x,y,count=40){
- for(let i=0;i<count;i++){
-  const a=(Math.PI*2*i)/count+(Math.random()-.5)*.15, s=1.8+Math.random()*4;
-  sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:68,maxLife:68,color:fwColors[i%fwColors.length]});
- }
-}
-window.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY,24));
-setInterval(()=>burst(Math.random()*canvas.width,Math.random()*canvas.height*.45+35,40),1250);
-function loopBg(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
- sparks=sparks.filter(p=>p.life>0);
- for(const p of sparks){
-  p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life--;
-  ctx.save();ctx.globalAlpha=Math.max(0,p.life/p.maxLife);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=10;
-  ctx.beginPath();ctx.arc(p.x,p.y,2.8,0,Math.PI*2);ctx.fill();ctx.restore();
- }
- requestAnimationFrame(loopBg);
-}
-burst(window.innerWidth*.5,130,40);loopBg();
-
-document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.style.display='none';img.parentElement.style.background='linear-gradient(135deg,#be185d,#6b21a8)'}));
-</script>
-</body>
-</html>
+.carousel figure:nth-child(3){transform:rotateY(120deg) translateZ(21
