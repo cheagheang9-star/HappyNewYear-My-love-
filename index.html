@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>For Someone Special 💗</title>
+<title>Happy New Year 2027 - ណារីន 💗</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{
@@ -25,47 +25,54 @@ body{
 @keyframes riseUp{
   0%{transform:translateY(0);opacity:0}15%{opacity:.95}85%{opacity:.85}100%{transform:translateY(-110vh);opacity:0}
 }
-.wrap{width:min(920px,92%);margin:auto;padding:28px 0 80px;position:relative;z-index:2}
-header{text-align:center;padding:18px 8px 24px}
-.kicker{font-size:11px;letter-spacing:3px;color:#fde047;text-shadow:0 0 10px rgba(253,224,71,.6)}
-h1{margin:8px 0;font-size:clamp(30px,6vw,50px);color:#fff;text-shadow:0 0 16px rgba(244,114,182,.9)}
+.wrap{width:min(760px,92%);margin:auto;padding:34px 0 90px;position:relative;z-index:2}
+header{text-align:center;padding:20px 8px 22px}
+.kicker{font-size:12px;letter-spacing:3px;color:#fde047;text-shadow:0 0 12px rgba(253,224,71,.65)}
+h1{margin:10px 0;font-size:clamp(32px,7vw,54px);color:#fff;text-shadow:0 0 18px rgba(244,114,182,.95)}
 .card{
-  background:rgba(46,14,62,.58);border:1px solid rgba(253,164,175,.45);
-  border-radius:22px;padding:20px;margin:16px 0;backdrop-filter:blur(8px);
+  background:rgba(46,14,62,.62);border:1px solid rgba(253,164,175,.45);
+  border-radius:24px;padding:26px 22px;margin:18px 0;backdrop-filter:blur(8px);text-align:center;
 }
-.section-title{margin:0 0 14px;font-size:22px;color:#fde047;text-shadow:0 0 10px rgba(253,224,71,.5)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
-.photo{height:280px;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#be185d,#6b21a8)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.hero-copy{text-align:center}
-.hero-copy h2{margin:6px 0;font-size:26px;color:#fde047}
-.hero-copy p{line-height:1.8;color:#fff1f5}
+.ny-banner{
+  padding:28px 16px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(225,29,72,.35),rgba(126,34,206,.45));
+  border:1px solid rgba(253,224,71,.45);margin-bottom:18px;
+}
+.ny-banner .spark{font-size:38px;animation:pulse 1.5s infinite;display:inline-block}
+.ny-title{
+  margin:8px 0 4px;font-size:clamp(28px,6.5vw,44px);font-weight:800;
+  color:#fde047;text-shadow:0 0 16px rgba(253,224,71,.75),0 0 28px rgba(244,63,94,.6);
+}
+.ny-sub{margin:0;color:#ffe4e6;font-size:15px}
+.section-title{margin:0 0 12px;font-size:23px;color:#fde047;text-shadow:0 0 12px rgba(253,224,71,.55)}
+@keyframes pulse{50%{transform:scale(1.16)}}
 .btn{
-  border:0;border-radius:999px;padding:11px 20px;background:linear-gradient(135deg,#f472b6,#e11d48);
-  color:#fff;font-weight:700;cursor:pointer;box-shadow:0 0 16px rgba(244,63,94,.5);
+  border:0;border-radius:999px;padding:12px 24px;
+  background:linear-gradient(135deg,#f472b6,#e11d48);color:#fff;font-weight:700;
+  cursor:pointer;box-shadow:0 0 18px rgba(244,63,94,.55);font-size:15px;
 }
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tile{height:155px;border-radius:14px;overflow:hidden;background:#581c87}
-.tile img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .calendar{max-width:400px;margin:auto;text-align:center}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.days span{padding:8px 0;border-radius:9px;font-size:13px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.days span{padding:9px 0;border-radius:10px;font-size:13px}
 .days .head{font-weight:700;color:#fda4af}
-.days .special{background:#e11d48;color:#fff;font-weight:700}
+.days .special{background:#e11d48;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(225,29,72,.7)}
 .envelope{
-  width:190px;height:125px;margin:18px auto 12px;border-radius:10px;cursor:pointer;
-  background:linear-gradient(135deg,#ec4899,#be185d);display:flex;align-items:center;justify-content:center;font-size:34px;
+  width:190px;height:122px;margin:18px auto 14px;border-radius:14px;cursor:pointer;
+  background:linear-gradient(135deg,#ec4899,#be185d);display:flex;align-items:center;
+  justify-content:center;font-size:38px;box-shadow:0 0 22px rgba(236,72,153,.45);
 }
-.letter{display:none;max-width:600px;margin:14px auto 0;background:rgba(36,10,50,.88);border:1px solid rgba(253,164,175,.45);border-radius:16px;padding:20px;line-height:1.9;white-space:pre-line}
+.letter{
+  display:none;max-width:580px;margin:16px auto 0;background:rgba(32,9,46,.92);
+  border:1px solid rgba(253,164,175,.5);border-radius:18px;padding:22px;
+  line-height:2.05;white-space:pre-line;text-align:left;color:#ffe4e6;font-size:15.5px;
+}
 .letter.show{display:block}
-.carousel-wrap{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
-.carousel-wrap img{width:140px;height:185px;object-fit:cover;object-position:center top;border-radius:12px;flex:0 0 auto;border:2px solid rgba(255,255,255,.65)}
-footer{text-align:center;padding:20px;color:#fde047;font-size:13px}
-@media(max-width:650px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+footer{text-align:center;padding:24px;color:#fde047;font-size:13px}
 </style>
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
+
 <div class="heart-lane" aria-hidden="true">
   <span class="rise-heart" style="left:8%;font-size:15px;animation-duration:7.5s;animation-delay:0s;">♥</span>
   <span class="rise-heart" style="left:22%;font-size:18px;animation-duration:8.2s;animation-delay:-1.5s;">💗</span>
@@ -74,6 +81,7 @@ footer{text-align:center;padding:20px;color:#fde047;font-size:13px}
   <span class="rise-heart" style="left:71%;font-size:15px;animation-duration:7.8s;animation-delay:-2s;">💗</span>
   <span class="rise-heart" style="left:86%;font-size:18px;animation-duration:8.4s;animation-delay:-5s;">♥</span>
 </div>
+
 <div class="city-bg" aria-hidden="true">
   <svg viewBox="0 0 1200 240" preserveAspectRatio="none">
     <path fill="#1b0729" d="M0 240V165h52V122h44v44h36V96h62v70h34V132h58v34h40V72h72v96h32V118h56v48h42V88h68v78h36V122h64v44h38V56h86v112h38V112h64v54h46V94h76v72h48V130h68v110z"/>
@@ -86,70 +94,61 @@ footer{text-align:center;padding:20px;color:#fde047;font-size:13px}
   <header>
     <div class="kicker">A LITTLE WEBSITE MADE WITH LOVE</div>
     <h1>For Someone Special ♡</h1>
-    <p style="margin:0;color:#fbcfe8">មានរឿងតូចៗមួយចំនួនដែលខ្ញុំចង់ប្រាប់អ្នក...</p>
+    <p style="margin:0;color:#fbcfe8">មានពាក្យជូនពរពិសេសមួយដែលបងចង់ផ្ញើជូនអូន...</p>
   </header>
 
-  <section class="card hero">
-src="[https://cheagheang9-star.github.io/HappyNewYear-My-love-/Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg](https://cheagheang9-star.github.io/HappyNewYear-My-love-/Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg)"។
-    <div class="hero-copy">
-      <div style="font-size:36px">💗</div>
-      <h2>You're My Favorite Person</h2>
-      <p>អរគុណដែលបានក្លាយជាផ្នែកដ៏ស្រស់ស្អាតមួយក្នុងជីវិតខ្ញុំ។ សូមឱ្យអ្នកញញឹមបានច្រើនរាល់ថ្ងៃ។</p>
-      <button class="btn" type="button" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">Open my little surprise</button>
+  <section class="card">
+    <div class="ny-banner">
+      <div class="spark">🎆💗🎆</div>
+      <div class="ny-title">Happy New Year 2027</div>
+      <p class="ny-sub">ជូនចំពោះអូនសម្លាញ់ ណារីន ✨</p>
     </div>
+    <button class="btn" type="button" onclick="openAndScroll()">ចុចអានសារជូនពររបស់បង 💌</button>
   </section>
 
   <section class="card">
-    <h2 class="section-title">Our Little Memories ✨</h2>
-    <div class="grid">
-      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 1" onerror="this.style.display='none'"></div>
-      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 2" onerror="this.style.display='none'"></div>
-      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 3" onerror="this.style.display='none'"></div>
-      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 4" onerror="this.style.display='none'"></div>
-      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 5" onerror="this.style.display='none'"></div>
-      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 6" onerror="this.style.display='none'"></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2 class="section-title" style="text-align:center">A Day To Remember ♡</h2>
+    <h2 class="section-title">A Day To Remember ♡</h2>
     <div class="calendar">
-      <div id="month-title" style="font-size:20px;font-weight:700;color:#fde047">December 2026</div>
+      <div id="month-title" style="font-size:20px;font-weight:700;color:#fde047">January 2027</div>
       <div class="days" id="calendar-days"></div>
     </div>
   </section>
 
-  <section class="card" id="letter-section" style="text-align:center">
+  <section class="card" id="letter-section">
     <h2 class="section-title">A Letter For You 💌</h2>
+    <p style="margin:0;color:#fbcfe8">ចុចលើសំបុត្រដើម្បីបើកសារជូនពរ</p>
     <div class="envelope" onclick="openLetter()">💌</div>
     <button class="btn" type="button" onclick="openLetter()">បើកសំបុត្រ 💗</button>
     <div class="letter" id="letter"></div>
   </section>
 
-  <section class="card">
-    <h2 class="section-title" style="text-align:center">Memories Around Us 🌸</h2>
-    <div class="carousel-wrap">
-      <img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="M1" onerror="this.style.display='none'">
-      <img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="M2" onerror="this.style.display='none'">
-      <img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="M3" onerror="this.style.display='none'">
-      <img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="M4" onerror="this.style.display='none'">
-    </div>
-  </section>
-
-  <footer>Made with care, just for you ♥</footer>
+  <footer>Made with love for ណារីន ♥</footer>
 </div>
 
 <script>
-const specialDate={year:2026,month:12,day:31};
-const letterText=`ជូនចំពោះមនុស្សជាទីស្រឡាញ់របស់បង,
+const specialDate={year:2027,month:1,day:1};
+const letterText=`ជូនចំពោះអូនសម្លាញ់ ណារីន
 
-អរគុណសម្រាប់ស្នាមញញឹម ពេលវេលាល្អៗ និងការយកចិត្តទុកដាក់តូចៗទាំងអស់។ ចូលឆ្នាំ 2027 នេះ សូមឱ្យអូនមានសុភមង្គល និងជួបតែរឿងល្អៗ។ 💗`;
+សួស្តីឆ្នាំថ្មី 2027! អរគុណសម្រាប់ស្នាមញញឹម ពេលវេលាល្អៗ និងការយកចិត្តទុកដាក់តូចៗទាំងអស់ដែលអូនបានផ្តល់ឱ្យបង។
+
+ទោះបីពេលខ្លះយើងនៅឆ្ងាយគ្នា ឬរវល់រៀងៗខ្លួន ប៉ុន្តែបំណងប្រាថ្នារបស់បងសម្រាប់ឆ្នាំថ្មីនេះ គឺសូមឱ្យអូនមានសុភមង្គល សម្រេចបានក្តីស្រមៃ និងនៅតែមានបងនៅក្បែរគាំទ្រជានិច្ច នឹងនៅក្បែរអូន។ 💗`;
+
 let opened=false;
 function openLetter(){
   const box=document.getElementById('letter');
   box.classList.add('show');
-  if(opened)return;opened=true;let i=0;
-  const t=setInterval(()=>{box.textContent+=letterText[i]||'';i++;if(i>=letterText.length)clearInterval(t);},26);
+  if(opened)return;
+  opened=true;
+  let i=0;
+  const t=setInterval(()=>{
+    box.textContent+=letterText[i]||'';
+    i++;
+    if(i>=letterText.length)clearInterval(t);
+  },22);
+}
+function openAndScroll(){
+  document.getElementById('letter-section').scrollIntoView({behavior:'smooth'});
+  openLetter();
 }
 (function buildCal(){
   const y=specialDate.year,m=specialDate.month-1,first=new Date(y,m,1).getDay(),total=new Date(y,m+1,0).getDate();
