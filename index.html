@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>កាដូឆ្នាំថ្មី 2027 ❤️</title>
+  <title>Happy New Year 2027 ❤️</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 50% 16%, #6b21a8 0%, #3b0764 36%, #500724 72%, #090410 100%);
+      background: radial-gradient(circle at 50% 14%, #6b21a8 0%, #3b0764 36%, #500724 72%, #08030e 100%);
       color: #fff1f5;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px 16px 96px;
+      padding: 14px 14px 110px;
       overflow-x: hidden;
       position: relative;
     }
@@ -31,219 +31,271 @@
     /* Bigger night city skyline */
     .cityscape {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 245px;
+      left: 0; right: 0; bottom: 0;
+      height: 255px;
       z-index: 1;
       pointer-events: none;
-      filter: drop-shadow(0 -12px 30px rgba(244, 63, 94, 0.28));
+      filter: drop-shadow(0 -12px 32px rgba(244, 63, 94, 0.3));
     }
-    .cityscape svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .cityscape svg { width: 100%; height: 100%; display: block; }
     .city-glow {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 110px;
+      left: 0; right: 0; bottom: 0;
+      height: 120px;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(to top, rgba(225, 29, 72, 0.22), rgba(147, 51, 234, 0.08), transparent);
+      background: linear-gradient(to top, rgba(225, 29, 72, 0.24), rgba(147, 51, 234, 0.08), transparent);
     }
 
+    /* Compact, translucent card so background shines through */
     .app {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 420px;
-      background: rgba(24, 9, 39, 0.68);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-radius: 30px;
-      padding: 22px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(251, 113, 133, 0.32);
-      border: 1px solid rgba(244, 114, 182, 0.35);
+      max-width: 356px;
+      background: rgba(24, 9, 39, 0.44);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      border-radius: 26px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(251, 113, 133, 0.35);
+      border: 1px solid rgba(244, 114, 182, 0.38);
+      transition: transform .18s ease, box-shadow .25s ease;
+    }
+    .app.card-tap {
+      transform: scale(0.982);
+      box-shadow: 0 12px 36px rgba(244, 63, 94, 0.42), 0 0 24px rgba(192, 38, 211, 0.35);
+    }
+    .app.shake {
+      animation: shakeX .34s ease;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
     }
 
-    /* Cute corner sparkles on app */
-    .app::before, .app::after {
+    /* Cute ribbon & sparkles on the plaque */
+    .plaque-ribbon {
       position: absolute;
-      font-size: 16px;
-      pointer-events: none;
-      animation: twinkle 2.4s ease-in-out infinite;
-    }
-    .app::before { content: "✦"; top: 12px; left: 16px; color: #fde047; }
-    .app::after { content: "♡"; top: 11px; right: 16px; color: #fb7185; animation-delay: 1.1s; }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.45; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.18); }
-    }
-
-    .cute-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 13px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: #fde047;
-      background: linear-gradient(90deg, rgba(168, 85, 247, 0.28), rgba(244, 63, 94, 0.28));
-      border: 1px solid rgba(253, 224, 71, 0.35);
-      margin: 0 auto 10px;
+      font-weight: 800;
+      color: #2a0618;
+      background: linear-gradient(90deg, #fde047, #fb7185, #e879f9);
+      box-shadow: 0 6px 18px rgba(251, 113, 133, 0.45);
+      white-space: nowrap;
     }
-    .center-pill { display: flex; justify-content: center; }
+    .sparkle-tag {
+      position: absolute;
+      font-size: 13px;
+      pointer-events: none;
+      animation: floatSpark 2.2s ease-in-out infinite;
+    }
+    .sparkle-tag.s1 { top: 10px; left: 12px; color: #fde047; }
+    .sparkle-tag.s2 { top: 10px; right: 12px; color: #fda4af; animation-delay: .8s; }
+    .sparkle-tag.s3 { bottom: 10px; left: 14px; color: #e879f9; animation-delay: 1.4s; }
+    @keyframes floatSpark {
+      0%, 100% { opacity: .45; transform: translateY(0) scale(.92); }
+      50% { opacity: 1; transform: translateY(-3px) scale(1.15); }
+    }
 
     .screen { display: none; }
-    .screen.active { display: block; animation: fade .32s ease; }
-    @keyframes fade {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    .screen.active { display: block; animation: fadeIn .3s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: none; }
     }
 
-    /* Lock screen */
-    .heart-top {
-      text-align: center;
-      font-size: 32px;
-      margin-bottom: 8px;
-      animation: beat 1.8s ease-in-out infinite;
-      filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.75));
-    }
-    @keyframes beat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
+    /* Lock banner with image + Happy New Year */
+    .hero-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px auto 10px;
+      padding: 8px 12px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, rgba(168, 85, 247, 0.25), rgba(225, 29, 72, 0.26));
+      border: 1px solid rgba(253, 224, 71, 0.35);
     }
     .avatar-box {
-      width: 112px; height: 112px; margin: 0 auto 12px;
-      border-radius: 24px; overflow: hidden;
-      border: 3px solid rgba(244, 114, 182, 0.9);
+      width: 54px; height: 54px; flex-shrink: 0;
+      border-radius: 16px; overflow: hidden;
+      border: 2px solid rgba(251, 113, 133, 0.9);
       background: rgba(88, 28, 135, 0.55);
-      box-shadow: 0 0 26px rgba(225, 29, 72, 0.4);
       display: flex; align-items: center; justify-content: center;
-      font-size: 42px;
+      font-size: 26px;
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.35);
     }
     .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
-    .hint { text-align: center; font-size: 13px; color: #fbcfe8; margin-bottom: 10px; }
-    .dots { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .hero-text { text-align: left; }
+    .hero-text .hny {
+      font-size: 16px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #fde047, #fda4af, #f5d0fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+    .hero-text .sub-hny {
+      font-size: 11px;
+      color: #fbcfe8;
+      margin-top: 2px;
+    }
+
+    /* Scratch card for PIN hint */
+    .scratch-wrap {
+      position: relative;
+      width: 210px;
+      height: 40px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(253, 224, 71, 0.55);
+      background: rgba(15, 5, 26, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .scratch-secret {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 0.5px;
+    }
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity .35s ease;
+    }
+    #scratchCanvas.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .dots { display: flex; justify-content: center; gap: 9px; margin-bottom: 12px; }
     .dot {
-      width: 14px; height: 14px; border-radius: 50%;
+      width: 12px; height: 12px; border-radius: 50%;
       border: 2px solid #fb7185; background: transparent;
       transition: .16s;
     }
     .dot.filled {
       background: #f43f5e;
       box-shadow: 0 0 12px #fb7185;
-      transform: scale(1.12);
+      transform: scale(1.18);
     }
-    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .key {
-      padding: 14px 0; border-radius: 18px;
-      border: 1px solid rgba(244, 114, 182, 0.28);
+      position: relative;
+      overflow: hidden;
+      padding: 12px 0;
+      border-radius: 15px;
+      border: 1px solid rgba(244, 114, 182, 0.3);
       background: rgba(255, 255, 255, 0.08);
-      color: #fff1f5; font-size: 19px; font-weight: 700;
-      cursor: pointer; transition: .15s;
+      color: #fff1f5;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .14s cubic-bezier(.34,1.56,.64,1), background .15s;
     }
-    .key:hover { background: rgba(225, 29, 72, 0.26); }
-    .key:active { transform: scale(.94); background: rgba(192, 38, 211, 0.42); }
-    .err { text-align: center; color: #fda4af; font-size: 13px; min-height: 20px; margin-top: 8px; }
+    .key:active, .key.pressed {
+      transform: scale(0.88);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.52), rgba(244, 63, 94, 0.52));
+      box-shadow: 0 0 16px rgba(251, 113, 133, 0.5);
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(253, 224, 71, 0.55);
+      transform: scale(0);
+      animation: rippleAnim .48s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(3.2); opacity: 0; }
+    }
+    .err { text-align: center; color: #fda4af; font-size: 12px; min-height: 18px; margin-top: 7px; }
 
     /* Menu */
-    .title { text-align: center; font-size: 21px; font-weight: 800; margin-bottom: 4px; color: #fde047; }
-    .sub { text-align: center; font-size: 13px; color: #f5d0fe; margin-bottom: 16px; }
-    .grid-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .title { text-align: center; font-size: 19px; font-weight: 800; margin-top: 8px; margin-bottom: 3px; color: #fde047; }
+    .sub { text-align: center; font-size: 12px; color: #f5d0fe; margin-bottom: 13px; }
+    .grid-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .menu-card {
       position: relative;
-      background: linear-gradient(160deg, rgba(147, 51, 234, 0.18), rgba(225, 29, 72, 0.16));
-      border: 1.5px solid rgba(244, 114, 182, 0.4);
-      border-radius: 22px;
-      padding: 20px 12px 16px;
+      background: linear-gradient(160deg, rgba(147, 51, 234, 0.22), rgba(225, 29, 72, 0.2));
+      border: 1.5px solid rgba(244, 114, 182, 0.42);
+      border-radius: 19px;
+      padding: 16px 10px 13px;
       text-align: center;
       cursor: pointer;
       font-weight: 700;
-      transition: .22s;
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
       overflow: hidden;
     }
     .menu-card::after {
       content: "✿";
       position: absolute;
-      top: 8px;
-      right: 10px;
-      font-size: 12px;
-      color: rgba(253, 224, 71, 0.78);
+      top: 7px; right: 9px;
+      font-size: 11px;
+      color: #fde047;
     }
-    .menu-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
-      border-color: #fda4af;
-    }
-    .menu-card:active { transform: scale(0.97); }
-    .menu-card span {
-      display: block;
-      font-size: 31px;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
-    }
-    .menu-tag {
-      display: block;
-      font-size: 10px;
-      color: #fbcfe8;
-      margin-top: 4px;
-      font-weight: 500;
-    }
+    .menu-card:active { transform: scale(0.93); }
+    .menu-card span { display: block; font-size: 28px; margin-bottom: 4px; }
+    .menu-tag { display: block; font-size: 10px; color: #fbcfe8; font-weight: 500; }
 
-    /* Top bar inside views */
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    /* Views */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 12px; }
     .btn-back {
       border: 1px solid rgba(251, 113, 133, 0.5);
       background: rgba(190, 24, 93, 0.35);
       color: #fff1f5;
-      padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer;
+      padding: 7px 13px; border-radius: 999px; font-weight: 700; cursor: pointer;
     }
-
-    /* Music */
     .track {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px; border-radius: 16px;
+      padding: 11px 12px; border-radius: 14px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(244, 114, 182, 0.24);
       margin-bottom: 8px; cursor: pointer;
     }
     .track.active {
-      background: linear-gradient(90deg, rgba(147, 51, 234, 0.48), rgba(225, 29, 72, 0.48));
+      background: linear-gradient(90deg, rgba(147, 51, 234, 0.5), rgba(225, 29, 72, 0.5));
       font-weight: 700;
     }
-
-    /* Letter */
     .letter-box {
-      background: rgba(15, 6, 26, 0.58);
+      background: rgba(15, 6, 26, 0.55);
       border: 1px solid rgba(244, 114, 182, 0.35);
-      border-radius: 20px;
-      padding: 18px; min-height: 210px; line-height: 1.85; font-size: 15px;
+      border-radius: 18px;
+      padding: 15px; min-height: 190px; line-height: 1.8; font-size: 14px;
       white-space: pre-line; color: #ffe4e6;
     }
-
-    /* Gallery */
     .photo-stage {
-      position: relative; border-radius: 20px; overflow: hidden;
+      position: relative; border-radius: 18px; overflow: hidden;
       background: rgba(88, 28, 135, 0.35);
       border: 1px solid rgba(244, 114, 182, 0.32);
       aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
     }
     .photo-stage img { width: 100%; height: 100%; object-fit: cover; }
-    .nav-row { display: flex; justify-content: space-between; margin-top: 12px; }
-
-    /* Cake / Gift */
-    .cake-wrap { text-align: center; padding: 14px 0; }
+    .nav-row { display: flex; justify-content: space-between; margin-top: 10px; }
+    .cake-wrap { text-align: center; padding: 10px 0; }
     .cake {
-      width: 170px; height: 130px; margin: 16px auto; border-radius: 22px;
+      width: 148px; height: 114px; margin: 12px auto; border-radius: 20px;
       background: linear-gradient(135deg, #9333ea, #e11d48);
-      box-shadow: 0 0 28px rgba(225, 29, 72, 0.48);
-      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 46px;
+      box-shadow: 0 0 26px rgba(225, 29, 72, 0.48);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 42px;
       animation: spinCake 7s linear infinite;
     }
     @keyframes spinCake { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
@@ -257,10 +309,8 @@
   <div class="cityscape" aria-hidden="true">
     <svg viewBox="0 0 1200 260" preserveAspectRatio="none">
       <path fill="#0b0414" d="M0 260V165h42V118h36v48h26V92h54v76h22V128h46v42h30V68h60v104h24V116h44v56h36V82h56v92h28V106h48v68h32V52h70v122h24V122h48v52h32V96h60v78h34V132h48v128z"/>
-      <!-- Towers / Antennas -->
-      <rect x="366" y="34" width="4" height="36" fill="#fb7185" opacity="0.8"/>
-      <rect x="782" y="18" width="4" height="36" fill="#fde047" opacity="0.85"/>
-      <!-- Glowing windows -->
+      <rect x="366" y="34" width="4" height="36" fill="#fb7185" opacity="0.85"/>
+      <rect x="782" y="18" width="4" height="36" fill="#fde047" opacity="0.9"/>
       <g fill="#fde047" opacity="0.72">
         <rect x="52" y="132" width="6" height="8" rx="1"/><rect x="64" y="148" width="6" height="8" rx="1"/>
         <rect x="118" y="108" width="7" height="9" rx="1"/><rect x="134" y="128" width="7" height="9" rx="1"/><rect x="150" y="146" width="7" height="9" rx="1"/>
@@ -276,15 +326,30 @@
     </svg>
   </div>
 
-  <div class="app">
+  <div class="app" id="plaque">
+    <div class="plaque-ribbon">🎀 2027 · MY LOVE ♡</div>
+    <span class="sparkle-tag s1">✦</span>
+    <span class="sparkle-tag s2">♡</span>
+    <span class="sparkle-tag s3">✧</span>
+
     <!-- 1. LOCK SCREEN -->
     <section id="lock" class="screen active">
-      <div class="center-pill"><div class="cute-pill">✨ 2027 · MY LOVE ♡</div></div>
-      <div class="heart-top">💗</div>
-      <div class="avatar-box">
-        <img id="lockImg" src="" alt="" onerror="this.style.display='none'; this.parentNode.textContent='🥰';" />
+      <div class="hero-banner">
+        <div class="avatar-box">
+          <img id="lockImg" src="" alt="" onerror="this.style.display='none'; this.parentNode.textContent='🥰';" />
+        </div>
+        <div class="hero-text">
+          <div class="hny">Happy New Year 🎆</div>
+          <div class="sub-hny">កោសដើម្បីមើលលេខសម្ងាត់ ♡</div>
+        </div>
       </div>
-      <div class="hint">ពាក្យសម្ងាត់ (Hint): <strong>2027</strong></div>
+
+      <!-- Scratch-to-reveal PIN hint -->
+      <div class="scratch-wrap" title="អូសកោសដើម្បីមើលលេខ">
+        <div class="scratch-secret">PIN: 2027 ✨</div>
+        <canvas id="scratchCanvas" width="210" height="40"></canvas>
+      </div>
+
       <div class="dots" id="dots"></div>
       <div class="keypad" id="keypad"></div>
       <div class="err" id="err"></div>
@@ -292,8 +357,7 @@
 
     <!-- 2. MENU -->
     <section id="menu" class="screen">
-      <div class="center-pill"><div class="cute-pill">🎀 SPECIAL EDITION 2027</div></div>
-      <div class="title">សួស្តីឆ្នាំថ្មី 2027 ✨</div>
+      <div class="title">Happy New Year 2027 ✨</div>
       <div class="sub">កាដូពិសេសសម្រាប់មនុស្សជាទីស្រឡាញ់</div>
       <div class="grid-menu">
         <div class="menu-card" onclick="openView('music')"><span>🎵</span>ចម្រៀង<small class="menu-tag">Playlist</small></div>
@@ -310,7 +374,7 @@
         <strong>បញ្ជីបទចម្រៀង</strong>
       </div>
       <div id="trackList"></div>
-      <p style="font-size:12px; color:#fbcfe8; margin-top:10px;" id="nowPlaying">ជ្រើសរើសបទចម្រៀងដើម្បីមើលចំណងជើង</p>
+      <p style="font-size:12px; color:#fbcfe8; margin-top:8px;" id="nowPlaying">ជ្រើសរើសបទចម្រៀង</p>
     </section>
 
     <!-- 4. LETTER -->
@@ -331,8 +395,8 @@
       <div class="photo-stage">
         <img id="slideImg" src="" alt="" onerror="this.style.display='none'; document.getElementById('slideFallback').style.display='block';" />
         <div id="slideFallback" style="display:none; text-align:center; padding:16px;">
-          <div style="font-size:48px;">📸</div>
-          <p style="margin-top:8px;">ដាក់ Link រូបភាពរបស់អ្នកទាំងពីរក្នុងកូដ <code>PHOTOS</code></p>
+          <div style="font-size:44px;">📸</div>
+          <p style="margin-top:8px; font-size:13px;">ដាក់ Link រូបភាពក្នុង <code>PHOTOS</code></p>
         </div>
       </div>
       <div class="nav-row">
@@ -350,7 +414,7 @@
       <div class="cake-wrap">
         <div class="cake">🎂</div>
         <h3>Happy New Year 2027 ❤️</h3>
-        <p style="margin-top:8px; font-size:14px; line-height:1.7; color:#ffe4e6;">
+        <p style="margin-top:8px; font-size:13px; line-height:1.7; color:#ffe4e6;">
           សូមឱ្យឆ្នាំថ្មីនេះ នាំមកនូវស្នាមញញឹម សុខភាពល្អ និងក្តីស្រឡាញ់កាន់តែជ្រាលជ្រៅសម្រាប់យើងទាំងពីរ។
         </p>
       </div>
@@ -373,10 +437,58 @@
 
 ស្រឡាញ់អូនជានិច្ច ❤️`;
 
+    // Plaque tap animation
+    const plaque = document.getElementById("plaque");
+    plaque.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".key") || e.target.closest("#scratchCanvas")) return;
+      plaque.classList.add("card-tap");
+      spawnFireworkAt(e.clientX, e.clientY, 14);
+      setTimeout(() => plaque.classList.remove("card-tap"), 180);
+    });
+
+    // Scratch-card PIN hint
+    const sCanvas = document.getElementById("scratchCanvas");
+    const sCtx = sCanvas.getContext("2d");
+    const grad = sCtx.createLinearGradient(0, 0, sCanvas.width, sCanvas.height);
+    grad.addColorStop(0, "#e879f9");
+    grad.addColorStop(0.5, "#fb7185");
+    grad.addColorStop(1, "#fde047");
+    sCtx.fillStyle = grad;
+    sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+    sCtx.fillStyle = "#24071d";
+    sCtx.font = "700 12px system-ui, sans-serif";
+    sCtx.textAlign = "center";
+    sCtx.textBaseline = "middle";
+    sCtx.fillText("✦ កោសមើលលេខសម្ងាត់ ✦", sCanvas.width / 2, sCanvas.height / 2);
+
+    let scratching = false;
+    function scratchAt(clientX, clientY) {
+      const rect = sCanvas.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * sCanvas.width;
+      const y = ((clientY - rect.top) / rect.height) * sCanvas.height;
+      sCtx.globalCompositeOperation = "destination-out";
+      sCtx.beginPath();
+      sCtx.arc(x, y, 16, 0, Math.PI * 2);
+      sCtx.fill();
+      checkScratchDone();
+    }
+    function checkScratchDone() {
+      const data = sCtx.getImageData(0, 0, sCanvas.width, sCanvas.height).data;
+      let cleared = 0, total = 0;
+      for (let i = 3; i < data.length; i += 16) {
+        total++;
+        if (data[i] < 128) cleared++;
+      }
+      if (cleared / total > 0.45) sCanvas.classList.add("done");
+    }
+    sCanvas.addEventListener("pointerdown", (e) => { scratching = true; scratchAt(e.clientX, e.clientY); });
+    window.addEventListener("pointermove", (e) => { if (scratching) scratchAt(e.clientX, e.clientY); });
+    window.addEventListener("pointerup", () => { scratching = false; });
+
+    // Background fireworks + hearts
     const canvas = document.getElementById("bgCanvas");
     const ctx = canvas.getContext("2d");
-    let sparks = [];
-    let hearts = [];
+    let sparks = [], hearts = [];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -386,23 +498,21 @@
     resizeCanvas();
 
     const fireworkColors = ["#fde047", "#fb7185", "#e879f9", "#f43f5e", "#c084fc", "#fda4af"];
-
-    function spawnFirework() {
-      const cx = Math.random() * canvas.width;
-      const cy = Math.random() * canvas.height * 0.45 + 32;
-      const count = 38;
+    function spawnFireworkAt(cx, cy, count = 38) {
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count;
-        const speed = 1.8 + Math.random() * 3.9;
+        const speed = 1.6 + Math.random() * 3.8;
         sparks.push({
           x: cx, y: cy,
           vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-          life: 68 + Math.random() * 22, maxLife: 90,
+          life: 62 + Math.random() * 20, maxLife: 82,
           color: fireworkColors[i % fireworkColors.length]
         });
       }
     }
-
+    function spawnFirework() {
+      spawnFireworkAt(Math.random() * canvas.width, Math.random() * canvas.height * 0.44 + 32, 38);
+    }
     function spawnHeart() {
       hearts.push({
         x: Math.random() * canvas.width,
@@ -414,7 +524,6 @@
         color: Math.random() > 0.5 ? "#fb7185" : "#d946ef"
       });
     }
-
     function drawHeart(x, y, size, color, alpha) {
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -423,134 +532,4 @@
       ctx.beginPath();
       ctx.moveTo(0, size * 0.35);
       ctx.bezierCurveTo(-size * 0.65, -size * 0.25, -size * 1.1, size * 0.55, 0, size * 1.25);
-      ctx.bezierCurveTo(size * 1.1, size * 0.55, size * 0.65, -size * 0.25, 0, size * 0.35);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    let tick = 0;
-    function animateBg() {
-      ctx.fillStyle = "rgba(18, 6, 32, 0.22)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      sparks = sparks.filter(p => p.life > 0);
-      for (const p of sparks) {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.vx *= 0.99; p.life--;
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-        ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      }
-
-      tick++;
-      hearts = hearts.filter(h => h.y > -40);
-      for (const h of hearts) {
-        h.y -= h.vy;
-        const swayX = h.x + Math.sin(tick * 0.03 + h.swayOffset) * 14;
-        drawHeart(swayX, h.y, h.size, h.color, h.alpha);
-      }
-
-      requestAnimationFrame(animateBg);
-    }
-
-    spawnFirework();
-    spawnHeart();
-    setInterval(spawnFirework, 1200);
-    setInterval(spawnHeart, 920);
-    animateBg();
-
-    let entered = "";
-    const dotsEl = document.getElementById("dots");
-    const keypadEl = document.getElementById("keypad");
-    const errEl = document.getElementById("err");
-
-    function renderDots() {
-      dotsEl.innerHTML = "";
-      for (let i = 0; i < PIN.length; i++) {
-        const d = document.createElement("div");
-        d.className = "dot" + (i < entered.length ? " filled" : "");
-        dotsEl.appendChild(d);
-      }
-    }
-
-    function renderKeypad() {
-      const keys = ["1","2","3","4","5","6","7","8","9","C","0","⌫"];
-      keypadEl.innerHTML = "";
-      keys.forEach(k => {
-        const b = document.createElement("button");
-        b.className = "key";
-        b.textContent = k;
-        b.onclick = () => pressKey(k);
-        keypadEl.appendChild(b);
-      });
-    }
-
-    function pressKey(k) {
-      errEl.textContent = "";
-      if (k === "C") entered = "";
-      else if (k === "⌫") entered = entered.slice(0, -1);
-      else if (entered.length < PIN.length) entered += k;
-      renderDots();
-
-      if (entered.length === PIN.length) {
-        if (entered === PIN) {
-          for (let i = 0; i < 3; i++) setTimeout(spawnFirework, i * 220);
-          openView("menu");
-        } else {
-          errEl.textContent = "លេខសម្ងាត់មិនត្រឹមត្រូវទេ (សាក 2027)";
-          setTimeout(() => { entered = ""; renderDots(); }, 500);
-        }
-      }
-    }
-
-    function openView(id) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      if (id === "letter") startTypewriter();
-    }
-
-    const trackListEl = document.getElementById("trackList");
-    TRACKS.forEach((name) => {
-      const row = document.createElement("div");
-      row.className = "track";
-      row.innerHTML = `<span>${name}</span><span>▶</span>`;
-      row.onclick = () => {
-        document.querySelectorAll(".track").forEach(t => t.classList.remove("active"));
-        row.classList.add("active");
-        document.getElementById("nowPlaying").textContent = "កំពុងជ្រើស៖ " + name;
-      };
-      trackListEl.appendChild(row);
-    });
-
-    let typingTimer = null;
-    function startTypewriter() {
-      clearInterval(typingTimer);
-      const box = document.getElementById("letterText");
-      box.textContent = "";
-      let i = 0;
-      typingTimer = setInterval(() => {
-        box.textContent += FULL_LETTER[i] || "";
-        i++;
-        if (i >= FULL_LETTER.length) clearInterval(typingTimer);
-      }, 28);
-    }
-
-    let photoIdx = 0;
-    function showPhoto() {
-      const img = document.getElementById("slideImg");
-      const fb = document.getElementById("slideFallback");
-      const url = PHOTOS[photoIdx];
-      document.getElementById("photoCounter").textContent = `${photoIdx + 1} / ${PHOTOS.length}`;
-      if (url) {
-        img.src = url; img.style.display = "block"; fb.style.display = "none";
-      } else {
-        img.style.display = "none"; fb.style.display = "block";
-      }
-    }
-    function nextPhoto() { photoIdx = (photoIdx + 1) % PHOTOS.length; showPhoto(); }
-    function prevPhoto() { photoIdx = (photoIdx - 1 + PHOTOS.length) % PHOTOS.length; showPhoto(); }
-
-    renderDots();
-    renderKeypad();
-    showPhoto(
+      ctx.bezie
