@@ -14,7 +14,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 14px 14px 104px;
       overflow-x: hidden;
       position: relative;
     }
@@ -28,17 +28,42 @@
       pointer-events: none;
     }
 
+    .city-glow {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 120px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(225, 29, 72, 0.24), rgba(147, 51, 234, 0.08), transparent);
+    }
+    .cityscape {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 185px;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 -8px 24px rgba(244, 63, 94, 0.25));
+    }
+    .cityscape svg { width: 100%; height: 100%; display: block; }
+    .win-gold { animation: winBlink 2.6s ease-in-out infinite; }
+    .win-pink { animation: winBlink 3.4s ease-in-out infinite 1s; }
+    .win-purple { animation: winBlink 4s ease-in-out infinite 1.8s; }
+    @keyframes winBlink {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.95; }
+    }
+
     .app {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       max-width: 340px;
-      background: rgba(24, 10, 38, 0.52);
+      background: rgba(24, 10, 38, 0.56);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 24px;
       padding: 16px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
       border: 1px solid rgba(244, 114, 182, 0.35);
     }
 
@@ -49,114 +74,86 @@
       to { opacity: 1; transform: none; }
     }
 
-    /* Lock screen (compact) */
-    .heart-top {
-      text-align: center;
-      font-size: 24px;
-      margin-bottom: 6px;
-    }
+    .heart-top { text-align: center; font-size: 24px; margin-bottom: 6px; }
     .hny-badge {
-      margin: 0 auto 10px;
-      padding: 12px 14px;
-      border-radius: 18px;
-      text-align: center;
+      margin: 0 auto 10px; padding: 12px 14px; border-radius: 18px; text-align: center;
       background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(225, 29, 72, 0.35));
       border: 1.5px solid rgba(251, 113, 133, 0.55);
       box-shadow: 0 0 20px rgba(225, 29, 72, 0.25);
     }
-    .hny-badge .year {
-      font-size: 12px;
-      font-weight: 700;
-      color: #fde047;
-      letter-spacing: 1px;
-    }
-    .hny-badge .hny-text {
-      font-size: 21px;
-      font-weight: 900;
-      color: #fff;
-      margin-top: 2px;
-    }
-    .hint {
-      text-align: center;
-      font-size: 12px;
-      color: #fbcfe8;
-      margin-bottom: 8px;
-    }
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .hny-badge .year { font-size: 12px; font-weight: 700; color: #fde047; letter-spacing: 1px; }
+    .hny-badge .hny-text { font-size: 21px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .hint { text-align: center; font-size: 12px; color: #fbcfe8; margin-bottom: 8px; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
     .dot {
       width: 11px; height: 11px; border-radius: 50%;
-      border: 2px solid #fb7185; background: transparent;
-      transition: .15s;
+      border: 2px solid #fb7185; background: transparent; transition: .15s;
     }
-    .dot.filled {
-      background: #f43f5e;
-      box-shadow: 0 0 10px #fb7185;
-    }
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
+    .dot.filled { background: #f43f5e; box-shadow: 0 0 10px #fb7185; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .key {
-      padding: 11px 0;
-      border-radius: 13px;
+      padding: 11px 0; border-radius: 13px;
       border: 1px solid rgba(244, 114, 182, 0.25);
       background: rgba(255, 255, 255, 0.08);
-      color: #fff1f5;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
+      color: #fff1f5; font-size: 17px; font-weight: 700; cursor: pointer;
       transition: transform .12s ease, background .15s ease;
     }
-    .key:active {
-      transform: scale(0.92);
-      background: rgba(225, 29, 72, 0.42);
-    }
-    .err {
-      text-align: center;
-      color: #fda4af;
-      font-size: 12px;
-      min-height: 18px;
-      margin-top: 6px;
-    }
+    .key:active { transform: scale(0.92); background: rgba(225, 29, 72, 0.42); }
+    .err { text-align: center; color: #fda4af; font-size: 12px; min-height: 18px; margin-top: 6px; }
 
-    /* Menu */
     .title { text-align: center; font-size: 18px; font-weight: 800; color: #fde047; }
     .sub { text-align: center; font-size: 12px; color: #f5d0fe; margin: 3px 0 12px; }
     .grid-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .menu-card {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(244, 114, 182, 0.35);
-      border-radius: 16px;
-      padding: 15px 10px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 14px;
-      transition: transform .14s ease;
+      border-radius: 16px; padding: 15px 10px; text-align: center; cursor: pointer;
+      font-weight: 700; font-size: 14px; transition: transform .14s ease;
     }
     .menu-card:active { transform: scale(0.95); }
     .menu-card span { display: block; font-size: 25px; margin-bottom: 4px; }
 
-    /* Inner views */
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .btn-back {
       border: 1px solid rgba(251, 113, 133, 0.45);
       background: rgba(190, 24, 93, 0.35);
-      color: #fff1f5;
-      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer;
+      color: #fff1f5; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer;
     }
+
+    /* Music player */
+    .player-box {
+      background: linear-gradient(145deg, rgba(147, 51, 234, 0.25), rgba(225, 29, 72, 0.25));
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      border-radius: 16px; padding: 12px; margin-bottom: 10px;
+    }
+    .player-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .player-title { font-size: 13px; font-weight: 800; color: #fde047; }
+    .btn-play {
+      border: none; border-radius: 999px; padding: 7px 14px;
+      background: linear-gradient(90deg, #ec4899, #f43f5e);
+      color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .progress-wrap {
+      width: 100%; height: 6px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-top: 10px;
+    }
+    .progress-bar {
+      width: 0%; height: 100%;
+      background: linear-gradient(90deg, #fde047, #fb7185);
+      transition: width .2s linear;
+    }
+    .player-time {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: #fbcfe8; margin-top: 5px;
+    }
+
     .track {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 12px; border-radius: 12px;
       background: rgba(255, 255, 255, 0.08); margin-bottom: 7px; cursor: pointer; font-size: 13px;
     }
-    .track.active { background: rgba(225, 29, 72, 0.45); font-weight: 700; }
+    .track.active { background: rgba(225, 29, 72, 0.45); font-weight: 700; border: 1px solid #fda4af; }
+
     .letter-box {
       background: rgba(15, 6, 26, 0.55); border: 1px solid rgba(244, 114, 182, 0.3);
       border-radius: 16px; padding: 14px; min-height: 180px; line-height: 1.8; font-size: 14px;
@@ -180,6 +177,32 @@
 </head>
 <body>
   <canvas id="bgCanvas"></canvas>
+  <div class="city-glow" aria-hidden="true"></div>
+
+  <div class="cityscape" aria-hidden="true">
+    <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+      <path fill="#0b0414" d="M0 200V125h44V88h36v38h28V66h56v62h24V96h46v34h32V48h62v84h24V90h46v44h36V62h58v74h28V84h50v54h34V40h72v100h24V94h48v46h32V74h62v68h36V104h46v96z"/>
+      <rect x="366" y="20" width="4" height="30" fill="#fb7185" opacity="0.85"/>
+      <rect x="782" y="10" width="4" height="32" fill="#fde047" opacity="0.9"/>
+      <g class="win-gold" fill="#fde047">
+        <rect x="54" y="100" width="6" height="8" rx="1"/><rect x="66" y="114" width="6" height="8" rx="1"/>
+        <rect x="122" y="80" width="7" height="9" rx="1"/><rect x="138" y="96" width="7" height="9" rx="1"/>
+        <rect x="334" y="64" width="7" height="9" rx="1"/><rect x="352" y="82" width="7" height="9" rx="1"/><rect x="368" y="102" width="7" height="9" rx="1"/>
+        <rect x="562" y="78" width="6" height="8" rx="1"/><rect x="580" y="98" width="6" height="8" rx="1"/>
+        <rect x="752" y="56" width="7" height="9" rx="1"/><rect x="772" y="76" width="7" height="9" rx="1"/><rect x="790" y="98" width="7" height="9" rx="1"/>
+        <rect x="946" y="88" width="6" height="8" rx="1"/><rect x="968" y="108" width="6" height="8" rx="1"/>
+      </g>
+      <g class="win-pink" fill="#fb7185">
+        <rect x="130" y="112" width="7" height="8" rx="1"/><rect x="344" y="118" width="7" height="8" rx="1"/>
+        <rect x="570" y="116" width="6" height="8" rx="1"/><rect x="762" y="116" width="7" height="8" rx="1"/>
+        <rect x="1090" y="118" width="7" height="8" rx="1"/>
+      </g>
+      <g class="win-purple" fill="#e879f9">
+        <rect x="60" y="136" width="6" height="7" rx="1"/><rect x="260" y="106" width="6" height="7" rx="1"/>
+        <rect x="476" y="108" width="6" height="7" rx="1"/><rect x="890" y="114" width="6" height="7" rx="1"/>
+      </g>
+    </svg>
+  </div>
 
   <div class="app">
     <!-- 1. LOCK SCREEN -->
@@ -213,8 +236,19 @@
         <button class="btn-back" onclick="openView('menu')">← ត្រឡប់</button>
         <strong>បញ្ជីបទចម្រៀង</strong>
       </div>
+      <div class="player-box">
+        <div class="player-top">
+          <div class="player-title" id="nowPlaying">ជ្រើសរើសបទចម្រៀង</div>
+          <button class="btn-play" id="btnPlay" onclick="togglePlay()">▶ Play</button>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="player-time">
+          <span id="curTime">0:00</span>
+          <span id="durTime">0:00</span>
+        </div>
+      </div>
       <div id="trackList"></div>
-      <p style="font-size:12px; color:#fbcfe8; margin-top:8px;" id="nowPlaying">ជ្រើសរើសបទចម្រៀង</p>
+      <audio id="audioPlayer" preload="none"></audio>
     </section>
 
     <!-- 4. LETTER -->
@@ -263,10 +297,11 @@
 
   <script>
     const PIN = "2027";
+    // ដាក់ src: "./song1.mp3" ឬ URL MP3 បើមាន; បើទុកទទេ "" វានឹងចាក់ភ្លេង chime ស្វ័យប្រវត្តិ
     const TRACKS = [
-      "បទទី ១ — ស្នេហ៍ស្មោះឆ្នាំថ្មី",
-      "បទទី ២ — នៅក្បែរអូនជានិច្ច",
-      "បទទី ៣ — 2027 ជាមួយគ្នា"
+      { title: "បទទី ១ — ស្នេហ៍ស្មោះឆ្នាំថ្មី", src: "", notes: [523.25, 659.25, 783.99, 659.25] },
+      { title: "បទទី ២ — នៅក្បែរអូនជានិច្ច", src: "", notes: [440, 554.37, 659.25, 554.37] },
+      { title: "បទទី ៣ — 2027 ជាមួយគ្នា", src: "", notes: [587.33, 739.99, 880, 739.99] }
     ];
     const PHOTOS = ["", "", ""];
     const FULL_LETTER =
@@ -277,84 +312,64 @@
 
 ស្រឡាញ់អូនជានិច្ច ❤️`;
 
-    // Fireworks + light floating hearts
+    // Fireworks + tap burst + hearts
     const canvas = document.getElementById("bgCanvas");
     const ctx = canvas.getContext("2d");
     let sparks = [], hearts = [];
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
     const colors = ["#fde047", "#fb7185", "#e879f9", "#38bdf8", "#4ade80"];
-    function spawnFirework() {
-      const cx = Math.random() * canvas.width;
-      const cy = Math.random() * canvas.height * 0.55 + 30;
-      for (let i = 0; i < 38; i++) {
-        const a = (Math.PI * 2 * i) / 38;
-        const s = 1.8 + Math.random() * 3.8;
+    function spawnFireworkAt(cx, cy, count = 38, speedMin = 1.8, speedMax = 3.8, life = 68) {
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+        const s = speedMin + Math.random() * (speedMax - speedMin);
         sparks.push({
           x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
-          life: 68, color: colors[i % colors.length]
+          life, maxLife: life, color: colors[i % colors.length], size: 2.1 + Math.random() * 1.4
         });
       }
     }
+    function spawnFirework() { spawnFireworkAt(Math.random() * canvas.width, Math.random() * canvas.height * 0.52 + 30); }
+    window.addEventListener("pointerdown", (e) => spawnFireworkAt(e.clientX, e.clientY, 24, 1.4, 4.4, 46));
+
     function spawnHeart() {
       hearts.push({
-        x: Math.random() * canvas.width,
-        y: canvas.height + 20,
-        size: 11 + Math.random() * 10,
-        vy: 0.8 + Math.random() * 1.1,
-        alpha: 0.25 + Math.random() * 0.35,
-        color: Math.random() > 0.5 ? "#fb7185" : "#e879f9"
+        x: Math.random() * canvas.width, y: canvas.height + 20,
+        size: 11 + Math.random() * 10, vy: 0.8 + Math.random() * 1.1,
+        alpha: 0.25 + Math.random() * 0.35, color: Math.random() > 0.5 ? "#fb7185" : "#e879f9"
       });
     }
     function drawHeart(x, y, size, color, alpha) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-      ctx.translate(x, y);
+      ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.translate(x, y);
       ctx.beginPath();
       ctx.moveTo(0, size * 0.35);
       ctx.bezierCurveTo(-size * 0.65, -size * 0.25, -size * 1.1, size * 0.55, 0, size * 1.25);
       ctx.bezierCurveTo(size * 1.1, size * 0.55, size * 0.65, -size * 0.25, 0, size * 0.35);
-      ctx.fill();
-      ctx.restore();
+      ctx.fill(); ctx.restore();
     }
     function animateBg() {
       ctx.fillStyle = "rgba(14, 5, 24, 0.22)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
       sparks = sparks.filter(p => p.life > 0);
       for (const p of sparks) {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.life--;
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life / 68);
-        ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.vx *= 0.985; p.life--;
+        ctx.save(); ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
       hearts = hearts.filter(h => h.y > -30);
-      for (const h of hearts) {
-        h.y -= h.vy;
-        drawHeart(h.x, h.y, h.size, h.color, h.alpha);
-      }
+      for (const h of hearts) { h.y -= h.vy; drawHeart(h.x, h.y, h.size, h.color, h.alpha); }
       requestAnimationFrame(animateBg);
     }
     spawnFirework(); spawnHeart();
-    setInterval(spawnFirework, 1200);
-    setInterval(spawnHeart, 1500);
-    animateBg();
+    setInterval(spawnFirework, 1200); setInterval(spawnHeart, 1500); animateBg();
 
     // PIN
     let entered = "";
-    const dotsEl = document.getElementById("dots");
-    const keypadEl = document.getElementById("keypad");
-    const errEl = document.getElementById("err");
-
+    const dotsEl = document.getElementById("dots"), keypadEl = document.getElementById("keypad"), errEl = document.getElementById("err");
     function renderDots() {
       dotsEl.innerHTML = "";
       for (let i = 0; i < PIN.length; i++) {
@@ -368,9 +383,7 @@
       keypadEl.innerHTML = "";
       keys.forEach(k => {
         const b = document.createElement("button");
-        b.className = "key";
-        b.textContent = k;
-        b.onclick = () => pressKey(k);
+        b.className = "key"; b.textContent = k; b.onclick = () => pressKey(k);
         keypadEl.appendChild(b);
       });
     }
@@ -381,13 +394,8 @@
       else if (entered.length < PIN.length) entered += k;
       renderDots();
       if (entered.length === PIN.length) {
-        if (entered === PIN) {
-          for (let i = 0; i < 3; i++) setTimeout(spawnFirework, i * 200);
-          openView("menu");
-        } else {
-          errEl.textContent = "លេខសម្ងាត់មិនត្រឹមត្រូវទេ (សាក 2027)";
-          setTimeout(() => { entered = ""; renderDots(); }, 450);
-        }
+        if (entered === PIN) { for (let i = 0; i < 3; i++) setTimeout(spawnFirework, i * 200); openView("menu"); }
+        else { errEl.textContent = "លេខសម្ងាត់មិនត្រឹមត្រូវទេ (សាក 2027)"; setTimeout(() => { entered = ""; renderDots(); }, 450); }
       }
     }
     function openView(id) {
@@ -396,47 +404,58 @@
       if (id === "letter") startTypewriter();
     }
 
-    const trackListEl = document.getElementById("trackList");
-    TRACKS.forEach((name) => {
-      const row = document.createElement("div");
-      row.className = "track";
-      row.innerHTML = `<span>${name}</span><span>▶</span>`;
-      row.onclick = () => {
-        document.querySelectorAll(".track").forEach(t => t.classList.remove("active"));
-        row.classList.add("active");
-        document.getElementById("nowPlaying").textContent = "កំពុងជ្រើស៖ " + name;
-      };
-      trackListEl.appendChild(row);
-    });
+    // Music player (real MP3 + fallback WebAudio melody)
+    const audioEl = document.getElementById("audioPlayer");
+    const btnPlay = document.getElementById("btnPlay");
+    const progressBar = document.getElementById("progressBar");
+    const curTimeEl = document.getElementById("curTime");
+    const durTimeEl = document.getElementById("durTime");
+    let currentTrackIdx = 0, isPlaying = false, synthTimer = null, synthSec = 0, audioCtx = null;
 
-    let typingTimer = null;
-    function startTypewriter() {
-      clearInterval(typingTimer);
-      const box = document.getElementById("letterText");
-      box.textContent = "";
-      let i = 0;
-      typingTimer = setInterval(() => {
-        box.textContent += FULL_LETTER[i] || "";
-        i++;
-        if (i >= FULL_LETTER.length) clearInterval(typingTimer);
-      }, 28);
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
     }
-
-    let photoIdx = 0;
-    function showPhoto() {
-      const img = document.getElementById("slideImg");
-      const fb = document.getElementById("slideFallback");
-      const url = PHOTOS[photoIdx];
-      document.getElementById("photoCounter").textContent = `${photoIdx + 1} / ${PHOTOS.length}`;
-      if (url) { img.src = url; img.style.display = "block"; fb.style.display = "none"; }
-      else { img.style.display = "none"; fb.style.display = "block"; }
+    function playTone(freq) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.45);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.46);
     }
-    function nextPhoto() { photoIdx = (photoIdx + 1) % PHOTOS.length; showPhoto(); }
-    function prevPhoto() { photoIdx = (photoIdx - 1 + PHOTOS.length) % PHOTOS.length; showPhoto(); }
+    function stopSynth() { clearInterval(synthTimer); synthTimer = null; }
 
-    renderDots();
-    renderKeypad();
-    showPhoto();
-  </script>
-</body>
-</html>
+    function selectTrack(idx, autoPlay = true) {
+      currentTrackIdx = idx;
+      const track = TRACKS[idx];
+      document.querySelectorAll(".track").forEach((t, i) => t.classList.toggle("active", i === idx));
+      document.getElementById("nowPlaying").textContent = track.title;
+      stopSynth(); audioEl.pause();
+
+      if (track.src) {
+        audioEl.src = track.src;
+        if (autoPlay) audioEl.play().catch(() => {});
+      } else {
+        audioEl.removeAttribute("src");
+        synthSec = 0;
+        durTimeEl.textContent = "1:00";
+        if (autoPlay) startSynth(track.notes);
+      }
+      updatePlayUI(autoPlay);
+    }
+    function startSynth(notes) {
+      let step = 0;
+      playTone(notes[0]);
+      synthTimer = setInterval(() => {
+        synthSec += 0.5;
+        step++;
+        playTone(notes[step % notes.length]);
+        const pct = Math.min(100, (synthSec / 60) * 100);
+        progressBar.style.width = pct + "%";
+        curTimeEl.textContent = fmtTime(synthSec);
+        if (synthSec >= 60)
