@@ -2,89 +2,177 @@
 <html lang="km">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Love Letter 💗</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Someone Special 💗</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-:root{--pink:#f8cbd8;--deep:#e11d48;--ink:#fff1f5;--paper:rgba(46,14,62,0.52)}
-*{box-sizing:border-box} html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
 body{
-  margin:0;color:var(--ink);font-family:'Kantumruy Pro',sans-serif;
+  margin:0;min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:#fff1f5;
   background:radial-gradient(circle at 50% 12%,#9d174d 0%,#6b21a8 38%,#4c0519 74%,#1b0628 100%);
-  overflow-x:hidden;position:relative;min-height:100vh;
+  overflow-x:hidden;position:relative;
 }
 #bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-
 .city-bg{
-  position:fixed;left:0;right:0;bottom:0;height:min(38vh,290px);
-  z-index:1;pointer-events:none;
-  filter:drop-shadow(0 -10px 28px rgba(244,63,94,.38));
+  position:fixed;left:0;right:0;bottom:0;height:min(36vh,260px);
+  z-index:1;pointer-events:none;filter:drop-shadow(0 -8px 24px rgba(244,63,94,.35));
 }
 .city-bg svg{width:100%;height:100%;display:block}
-.win-blink{animation:winPulse 2.6s ease-in-out infinite}
-.win-blink:nth-child(2n){animation-delay:1s}
-@keyframes winPulse{0%,100%{opacity:.42}50%{opacity:1}}
-
 .heart-lane{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .rise-heart{
-  position:absolute;bottom:-36px;color:#ff8fab;
-  text-shadow:0 0 10px rgba(251,113,133,.85),0 0 20px rgba(232,121,249,.65);
-  animation:riseContinuous linear infinite;opacity:0;
+  position:absolute;bottom:-30px;color:#ff8fab;
+  text-shadow:0 0 10px rgba(251,113,133,.85);animation:riseUp linear infinite;opacity:0;
 }
-@keyframes riseContinuous{
-  0%{transform:translateY(0) translateX(0) scale(.85);opacity:0}
-  12%{opacity:.95}
-  50%{transform:translateY(-55vh) translateX(14px) scale(1.08)}
-  88%{opacity:.85}
-  100%{transform:translateY(-112vh) translateX(-10px) scale(.95);opacity:0}
+@keyframes riseUp{
+  0%{transform:translateY(0);opacity:0}15%{opacity:.95}85%{opacity:.85}100%{transform:translateY(-110vh);opacity:0}
 }
-
-.wrap{width:min(960px,92%);margin:auto;padding:34px 0 90px;position:relative;z-index:2}
-header{text-align:center;padding:28px 10px 34px}
-.kicker{letter-spacing:3px;text-transform:uppercase;font:600 11px 'Playfair Display',serif;color:#fde047;text-shadow:0 0 12px rgba(253,224,71,.65)}
-h1{font:600 clamp(32px,7vw,56px) 'Playfair Display',serif;margin:10px 0;color:#fff;text-shadow:0 0 14px rgba(244,114,182,.9),0 0 32px rgba(225,29,72,.65)}
-header p{margin:0;color:#ffe4e6;text-shadow:0 0 10px rgba(251,113,133,.5)}
-
+.wrap{width:min(920px,92%);margin:auto;padding:28px 0 80px;position:relative;z-index:2}
+header{text-align:center;padding:18px 8px 24px}
+.kicker{font-size:11px;letter-spacing:3px;color:#fde047;text-shadow:0 0 10px rgba(253,224,71,.6)}
+h1{margin:8px 0;font-size:clamp(30px,6vw,50px);color:#fff;text-shadow:0 0 16px rgba(244,114,182,.9)}
 .card{
-  background:var(--paper);border:1px solid rgba(253,164,175,.48);
-  box-shadow:0 16px 42px rgba(15,4,25,.38),0 0 22px rgba(236,72,153,.18);
-  border-radius:24px;padding:24px;margin:18px 0;backdrop-filter:blur(10px)
+  background:rgba(46,14,62,.58);border:1px solid rgba(253,164,175,.45);
+  border-radius:22px;padding:20px;margin:16px 0;backdrop-filter:blur(8px);
 }
-.section-title{font:600 24px 'Playfair Display',serif;color:#fde047;margin:0 0 16px;text-shadow:0 0 12px rgba(253,224,71,.55),0 0 22px rgba(244,114,182,.45)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
-.photo{height:300px;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#be185d,#6b21a8);position:relative}
+.section-title{margin:0 0 14px;font-size:22px;color:#fde047;text-shadow:0 0 10px rgba(253,224,71,.5)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.photo{height:280px;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#be185d,#6b21a8)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.photo:after{content:"";position:absolute;inset:0;border:7px solid rgba(255,255,255,.28);border-radius:18px;pointer-events:none}
-.hero-copy{text-align:center;padding:12px}
-.hero-copy .heart{font-size:38px;animation:pulse 1.4s infinite;filter:drop-shadow(0 0 12px rgba(251,113,133,.8))}
-.hero-copy h2{font:600 29px 'Playfair Display',serif;color:#fde047;text-shadow:0 0 14px rgba(253,224,71,.6)}
-.hero-copy p{line-height:1.9;color:#fff1f5;text-shadow:0 0 8px rgba(255,255,255,.25)}
-.btn{border:0;background:linear-gradient(135deg,#f472b6,#e11d48);color:white;padding:12px 22px;border-radius:30px;font:600 14px 'Kantumruy Pro';cursor:pointer;box-shadow:0 0 18px rgba(244,63,94,.55);transition:.2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile{height:170px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#831843,#581c87)}
-.tile img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s}
-.tile:hover img{transform:scale(1.07)}
-.calendar{max-width:420px;margin:auto;text-align:center}
-.month{font:600 22px 'Playfair Display';margin-bottom:14px;color:#fde047;text-shadow:0 0 10px rgba(253,224,71,.5)}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.days span{padding:9px 0;border-radius:10px;font-size:13px}
+.hero-copy{text-align:center}
+.hero-copy h2{margin:6px 0;font-size:26px;color:#fde047}
+.hero-copy p{line-height:1.8;color:#fff1f5}
+.btn{
+  border:0;border-radius:999px;padding:11px 20px;background:linear-gradient(135deg,#f472b6,#e11d48);
+  color:#fff;font-weight:700;cursor:pointer;box-shadow:0 0 16px rgba(244,63,94,.5);
+}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{height:155px;border-radius:14px;overflow:hidden;background:#581c87}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.calendar{max-width:400px;margin:auto;text-align:center}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.days span{padding:8px 0;border-radius:9px;font-size:13px}
 .days .head{font-weight:700;color:#fda4af}
-.days .special{background:#e11d48;color:white;position:relative;box-shadow:0 0 12px rgba(225,29,72,.7)}
-.days .special:after{content:"♥";font-size:9px;position:absolute;right:2px;top:0}
-.envelope-area{text-align:center;padding:12px}
-.envelope{width:210px;height:140px;margin:24px auto 12px;background:#db2777;position:relative;border-radius:8px;cursor:pointer;box-shadow:0 0 22px rgba(236,72,153,.45);transition:.3s}
-.envelope:before{content:"";position:absolute;inset:0;background:#f472b6;clip-path:polygon(0 0,100% 0,50% 62%);z-index:2;transition:.5s;transform-origin:top}
-.envelope:after{content:"♥";position:absolute;z-index:3;left:calc(50% - 14px);top:48px;color:white;font-size:28px}
-.envelope.open:before{transform:rotateX(180deg);opacity:.25}
-.letter{display:none;text-align:left;max-width:620px;margin:18px auto 0;background:rgba(48,14,64,.82);border:1px solid rgba(253,164,175,.5);color:#fff1f5;padding:25px 26px;border-radius:16px;line-height:2;box-shadow:0 0 24px rgba(236,72,153,.28);white-space:pre-wrap}
-.letter.show{display:block;animation:rise .6s ease}
-.letter h3{text-align:center;color:#fde047;font:600 25px 'Playfair Display';text-shadow:0 0 12px rgba(253,224,71,.6)}
-.carousel-wrap{perspective:900px;height:290px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.carousel{width:145px;height:195px;position:relative;transform-style:preserve-3d;animation:spin 22s linear infinite}
-.carousel:hover{animation-play-state:paused}
-.carousel figure{position:absolute;width:145px;height:195px;margin:0;border:5px solid rgba(255,255,255,.8);border-radius:12px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.45);backface-visibility:hidden}
-.carousel img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.carousel figure:nth-child(1){transform:rotateY(0deg) translateZ(210px)}
-.carousel figure:nth-child(2){transform:rotateY(60deg) translateZ(210px)}
-.carousel figure:nth-child(3){transform:rotateY(120deg) translateZ(21
+.days .special{background:#e11d48;color:#fff;font-weight:700}
+.envelope{
+  width:190px;height:125px;margin:18px auto 12px;border-radius:10px;cursor:pointer;
+  background:linear-gradient(135deg,#ec4899,#be185d);display:flex;align-items:center;justify-content:center;font-size:34px;
+}
+.letter{display:none;max-width:600px;margin:14px auto 0;background:rgba(36,10,50,.88);border:1px solid rgba(253,164,175,.45);border-radius:16px;padding:20px;line-height:1.9;white-space:pre-line}
+.letter.show{display:block}
+.carousel-wrap{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.carousel-wrap img{width:140px;height:185px;object-fit:cover;object-position:center top;border-radius:12px;flex:0 0 auto;border:2px solid rgba(255,255,255,.65)}
+footer{text-align:center;padding:20px;color:#fde047;font-size:13px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<div class="heart-lane" aria-hidden="true">
+  <span class="rise-heart" style="left:8%;font-size:15px;animation-duration:7.5s;animation-delay:0s;">♥</span>
+  <span class="rise-heart" style="left:22%;font-size:18px;animation-duration:8.2s;animation-delay:-1.5s;">💗</span>
+  <span class="rise-heart" style="left:38%;font-size:14px;animation-duration:7s;animation-delay:-3s;">♡</span>
+  <span class="rise-heart" style="left:54%;font-size:17px;animation-duration:8.6s;animation-delay:-4.5s;">♥</span>
+  <span class="rise-heart" style="left:71%;font-size:15px;animation-duration:7.8s;animation-delay:-2s;">💗</span>
+  <span class="rise-heart" style="left:86%;font-size:18px;animation-duration:8.4s;animation-delay:-5s;">♥</span>
+</div>
+<div class="city-bg" aria-hidden="true">
+  <svg viewBox="0 0 1200 240" preserveAspectRatio="none">
+    <path fill="#1b0729" d="M0 240V165h52V122h44v44h36V96h62v70h34V132h58v34h40V72h72v96h32V118h56v48h42V88h68v78h36V122h64v44h38V56h86v112h38V112h64v54h46V94h76v72h48V130h68v110z"/>
+    <g fill="#fde047"><rect x="145" y="114" width="6" height="12"/><rect x="330" y="92" width="7" height="14"/><rect x="860" y="76" width="7" height="16"/></g>
+    <g fill="#fb7185"><rect x="160" y="138" width="6" height="10"/><rect x="530" y="136" width="6" height="12"/><rect x="1080" y="124" width="6" height="12"/></g>
+  </svg>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">A LITTLE WEBSITE MADE WITH LOVE</div>
+    <h1>For Someone Special ♡</h1>
+    <p style="margin:0;color:#fbcfe8">មានរឿងតូចៗមួយចំនួនដែលខ្ញុំចង់ប្រាប់អ្នក...</p>
+  </header>
+
+  <section class="card hero">
+    <div class="photo"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Our favorite memory" onerror="this.style.display='none'"></div>
+    <div class="hero-copy">
+      <div style="font-size:36px">💗</div>
+      <h2>You're My Favorite Person</h2>
+      <p>អរគុណដែលបានក្លាយជាផ្នែកដ៏ស្រស់ស្អាតមួយក្នុងជីវិតខ្ញុំ។ សូមឱ្យអ្នកញញឹមបានច្រើនរាល់ថ្ងៃ។</p>
+      <button class="btn" type="button" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">Open my little surprise</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Our Little Memories ✨</h2>
+    <div class="grid">
+      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 1" onerror="this.style.display='none'"></div>
+      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 2" onerror="this.style.display='none'"></div>
+      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 3" onerror="this.style.display='none'"></div>
+      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 4" onerror="this.style.display='none'"></div>
+      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 5" onerror="this.style.display='none'"></div>
+      <div class="tile"><img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="Memory 6" onerror="this.style.display='none'"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title" style="text-align:center">A Day To Remember ♡</h2>
+    <div class="calendar">
+      <div id="month-title" style="font-size:20px;font-weight:700;color:#fde047">December 2026</div>
+      <div class="days" id="calendar-days"></div>
+    </div>
+  </section>
+
+  <section class="card" id="letter-section" style="text-align:center">
+    <h2 class="section-title">A Letter For You 💌</h2>
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <button class="btn" type="button" onclick="openLetter()">បើកសំបុត្រ 💗</button>
+    <div class="letter" id="letter"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title" style="text-align:center">Memories Around Us 🌸</h2>
+    <div class="carousel-wrap">
+      <img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="M1" onerror="this.style.display='none'">
+      <img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="M2" onerror="this.style.display='none'">
+      <img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="M3" onerror="this.style.display='none'">
+      <img src="./Messenger_creation_87AF2188-56FA-4330-BEC8-EE640552EA0D.jpeg" alt="M4" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <footer>Made with care, just for you ♥</footer>
+</div>
+
+<script>
+const specialDate={year:2026,month:12,day:31};
+const letterText=`ជូនចំពោះមនុស្សជាទីស្រឡាញ់របស់បង,
+
+អរគុណសម្រាប់ស្នាមញញឹម ពេលវេលាល្អៗ និងការយកចិត្តទុកដាក់តូចៗទាំងអស់។ ចូលឆ្នាំ 2027 នេះ សូមឱ្យអូនមានសុភមង្គល និងជួបតែរឿងល្អៗ។ 💗`;
+let opened=false;
+function openLetter(){
+  const box=document.getElementById('letter');
+  box.classList.add('show');
+  if(opened)return;opened=true;let i=0;
+  const t=setInterval(()=>{box.textContent+=letterText[i]||'';i++;if(i>=letterText.length)clearInterval(t);},26);
+}
+(function buildCal(){
+  const y=specialDate.year,m=specialDate.month-1,first=new Date(y,m,1).getDay(),total=new Date(y,m+1,0).getDate();
+  document.getElementById('month-title').textContent=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  const el=document.getElementById('calendar-days');
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(n=>{const s=document.createElement('span');s.className='head';s.textContent=n;el.appendChild(s);});
+  for(let i=0;i<first;i++)el.appendChild(document.createElement('span'));
+  for(let d=1;d<=total;d++){const s=document.createElement('span');s.textContent=d;if(d===specialDate.day)s.className='special';el.appendChild(s);}
+})();
+const canvas=document.getElementById('bgCanvas'),ctx=canvas.getContext('2d');let sparks=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+addEventListener('resize',resize);resize();
+const cols=['#fde047','#fb7185','#e879f9','#38bdf8'];
+function burst(x,y,n=36){for(let i=0;i<n;i++){const a=Math.PI*2*i/n+(Math.random()-.5)*.15,s=1.8+Math.random()*3.8;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65,max:65,c:cols[i%cols.length]});}}
+addEventListener('pointerdown',e=>burst(e.clientX,e.clientY,22));
+setInterval(()=>burst(Math.random()*canvas.width,Math.random()*canvas.height*.45+30,36),1300);
+(function loop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  sparks=sparks.filter(p=>p.life>0);
+  for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.life--;ctx.save();ctx.globalAlpha=p.life/p.max;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.7,0,Math.PI*2);ctx.fill();ctx.restore();}
+  requestAnimationFrame(loop);
+})();
+burst(innerWidth*.5,120,36);
+</script>
+</body>
+</html>
