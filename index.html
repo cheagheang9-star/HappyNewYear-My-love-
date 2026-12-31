@@ -3,74 +3,306 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year 2027</title>
+  <title>កាដូឆ្នាំថ្មី 2027 ❤️</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #ffe4ec, #fff5f8 55%, #fce7f3);
+      color: #4a152b;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top, #1e1b4b, #09090b 75%);
-      color: #fff;
-      font-family: system-ui, sans-serif;
-      overflow: hidden;
-      padding: 20px;
+      padding: 16px;
+      overflow-x: hidden;
     }
-    canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-    .card {
-      position: relative; z-index: 1; max-width: 390px; width: 100%;
-      background: rgba(255,255,255,0.1); backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.22); border-radius: 24px;
-      padding: 28px 22px; text-align: center;
+    .app {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(219, 39, 119, 0.16);
+      border: 1px solid #fbcfe8;
     }
-    .year { font-size: 46px; font-weight: 800; color: #fde047; margin-bottom: 6px; }
-    h1 { font-size: 22px; margin-bottom: 12px; }
-    p { font-size: 15px; line-height: 1.65; }
-    button {
-      margin-top: 18px; background: #e11d48; color: #fff; border: none;
-      padding: 12px 22px; border-radius: 999px; font-size: 15px; cursor: pointer;
+    .screen { display: none; }
+    .screen.active { display: block; animation: fade .3s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* Lock screen */
+    .heart-top { text-align: center; font-size: 32px; margin-bottom: 8px; }
+    .avatar-box {
+      width: 112px; height: 112px; margin: 0 auto 12px;
+      border-radius: 22px; overflow: hidden; border: 3px solid #f472b6;
+      background: #fce7f3; display: flex; align-items: center; justify-content: center;
+      font-size: 42px;
     }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+    .hint { text-align: center; font-size: 13px; color: #9d174d; margin-bottom: 10px; }
+    .dots { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #ec4899; background: transparent; }
+    .dot.filled { background: #ec4899; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .key {
+      padding: 14px 0; border-radius: 16px; border: none;
+      background: #fdf2f8; color: #831843; font-size: 19px; font-weight: 700;
+      cursor: pointer; transition: .15s;
+    }
+    .key:active { transform: scale(.95); background: #fbcfe8; }
+    .err { text-align: center; color: #e11d48; font-size: 13px; min-height: 20px; margin-top: 8px; }
+
+    /* Menu */
+    .title { text-align: center; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .sub { text-align: center; font-size: 13px; color: #9d174d; margin-bottom: 16px; }
+    .grid-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .menu-card {
+      background: #fff0f6; border: 1.5px solid #f9a8d4; border-radius: 20px;
+      padding: 20px 12px; text-align: center; cursor: pointer; font-weight: 700;
+    }
+    .menu-card span { display: block; font-size: 30px; margin-bottom: 6px; }
+
+    /* Top bar inside views */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .btn-back {
+      border: none; background: #fce7f3; color: #9d174d;
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Music */
+    .track {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px; border-radius: 14px; background: #fdf2f8; margin-bottom: 8px; cursor: pointer;
+    }
+    .track.active { background: #fbcfe8; font-weight: 700; }
+
+    /* Letter */
+    .letter-box {
+      background: #fff9fb; border: 1px solid #f9a8d4; border-radius: 18px;
+      padding: 18px; min-height: 210px; line-height: 1.85; font-size: 15px; white-space: pre-line;
+    }
+
+    /* Gallery */
+    .photo-stage {
+      position: relative; border-radius: 18px; overflow: hidden;
+      background: #fce7f3; aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
+    }
+    .photo-stage img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-row { display: flex; justify-content: space-between; margin-top: 12px; }
+
+    /* Cake / Gift */
+    .cake-wrap { text-align: center; padding: 14px 0; }
+    .cake {
+      width: 170px; height: 130px; margin: 16px auto; border-radius: 20px;
+      background: linear-gradient(135deg, #f472b6, #fb7185);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 46px;
+      animation: spinCake 7s linear infinite;
+    }
+    @keyframes spinCake { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
   </style>
 </head>
 <body>
-  <canvas id="fx"></canvas>
-  <div class="card">
-    <div class="year">2027</div>
-    <h1>Happy New Year, My Love</h1>
-    <p id="msg">សូមឱ្យឆ្នាំថ្មី 2027 នាំមកនូវសុភមង្គល និងក្តីស្រឡាញ់កាន់តែរឹងមាំសម្រាប់យើងទាំងពីរ។</p>
-    <button onclick="reveal()">ចុចមើលពាក្យពីចិត្ត</button>
+  <div class="app">
+    <!-- 1. LOCK SCREEN -->
+    <section id="lock" class="screen active">
+      <div class="heart-top">💗</div>
+      <div class="avatar-box">
+        <!-- ដាក់ Link រូបមិត្តស្រីត្រង់ src="" បើចង់បាន -->
+        <img id="lockImg" src="" alt="" onerror="this.style.display='none'; this.parentNode.textContent='🥰';" />
+      </div>
+      <div class="hint">ពាក្យសម្ងាត់ (Hint): <strong>2027</strong></div>
+      <div class="dots" id="dots"></div>
+      <div class="keypad" id="keypad"></div>
+      <div class="err" id="err"></div>
+    </section>
+
+    <!-- 2. MENU -->
+    <section id="menu" class="screen">
+      <div class="title">សួស្តីឆ្នាំថ្មី 2027 ✨</div>
+      <div class="sub">កាដូពិសេសសម្រាប់មនុស្សជាទីស្រឡាញ់</div>
+      <div class="grid-menu">
+        <div class="menu-card" onclick="openView('music')"><span>🎵</span>ចម្រៀង</div>
+        <div class="menu-card" onclick="openView('letter')"><span>💌</span>សំបុត្រ</div>
+        <div class="menu-card" onclick="openView('gallery')"><span>🖼️</span>រូបភាព</div>
+        <div class="menu-card" onclick="openView('gift')"><span>🎂</span>កាដូ</div>
+      </div>
+    </section>
+
+    <!-- 3. MUSIC -->
+    <section id="music" class="screen">
+      <div class="top-bar">
+        <button class="btn-back" onclick="openView('menu')">← ត្រឡប់</button>
+        <strong>បញ្ជីបទចម្រៀង</strong>
+      </div>
+      <div id="trackList"></div>
+      <p style="font-size:12px; color:#9d174d; margin-top:10px;" id="nowPlaying">ជ្រើសរើសបទចម្រៀងដើម្បីមើលចំណងជើង</p>
+    </section>
+
+    <!-- 4. LETTER -->
+    <section id="letter" class="screen">
+      <div class="top-bar">
+        <button class="btn-back" onclick="openView('menu')">← ត្រឡប់</button>
+        <strong>សំបុត្រពីចិត្ត</strong>
+      </div>
+      <div class="letter-box" id="letterText"></div>
+    </section>
+
+    <!-- 5. GALLERY -->
+    <section id="gallery" class="screen">
+      <div class="top-bar">
+        <button class="btn-back" onclick="openView('menu')">← ត្រឡប់</button>
+        <strong id="photoCounter">1 / 3</strong>
+      </div>
+      <div class="photo-stage">
+        <img id="slideImg" src="" alt="" onerror="this.style.display='none'; document.getElementById('slideFallback').style.display='block';" />
+        <div id="slideFallback" style="display:none; text-align:center; padding:16px;">
+          <div style="font-size:48px;">📸</div>
+          <p style="margin-top:8px;">ដាក់ Link រូបភាពរបស់អ្នកទាំងពីរក្នុងកូដ <code>PHOTOS</code></p>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="prevPhoto()">← មុន</button>
+        <button class="btn-back" onclick="nextPhoto()">បន្ទាប់ →</button>
+      </div>
+    </section>
+
+    <!-- 6. GIFT -->
+    <section id="gift" class="screen">
+      <div class="top-bar">
+        <button class="btn-back" onclick="openView('menu')">← ត្រឡប់</button>
+        <strong>កាដូឆ្លងឆ្នាំ</strong>
+      </div>
+      <div class="cake-wrap">
+        <div class="cake">🎂</div>
+        <h3>Happy New Year 2027 ❤️</h3>
+        <p style="margin-top:8px; font-size:14px; line-height:1.7;">
+          សូមឱ្យឆ្នាំថ្មីនេះ នាំមកនូវស្នាមញញឹម សុខភាពល្អ និងក្តីស្រឡាញ់កាន់តែជ្រាលជ្រៅសម្រាប់យើងទាំងពីរ។
+        </p>
+      </div>
+    </section>
   </div>
+
   <script>
-    function reveal() {
-      document.getElementById("msg").textContent =
-        "អរគុណដែលនៅជាមួយខ្ញុំរហូតមក។ ឆ្នាំ 2027 នេះ ខ្ញុំនឹងខិតខំដើម្បីអនាគតរបស់យើង!";
-      for (let i = 0; i < 3; i++) setTimeout(launchBurst, i * 250);
-    }
-    const canvas = document.getElementById("fx"), ctx = canvas.getContext("2d");
-    let particles = [];
-    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
-    addEventListener("resize", resize); resize();
-    function launchBurst() {
-      const cx = Math.random() * canvas.width, cy = Math.random() * canvas.height * 0.5 + 40;
-      const colors = ["#fde047", "#fb7185", "#38bdf8", "#a78bfa", "#4ade80"];
-      for (let i = 0; i < 40; i++) {
-        const a = (Math.PI * 2 * i) / 40, s = 2 + Math.random() * 4;
-        particles.push({ x: cx, y: cy, vx: Math.cos(a)*s, vy: Math.sin(a)*s, life: 70, color: colors[i % colors.length] });
+    // ====== កន្លែងកែពាក្យ & រូបភាព ======
+    const PIN = "2027";
+    const TRACKS = [
+      "បទទី ១ — ស្នេហ៍ស្មោះឆ្នាំថ្មី",
+      "បទទី ២ — នៅក្បែរអូនជានិច្ច",
+      "បទទី ៣ — 2027 ជាមួយគ្នា"
+    ];
+    const PHOTOS = [
+      "", // ដាក់ URL រូបភាពទី 1
+      "", // ដាក់ URL រូបភាពទី 2
+      ""  // ដាក់ URL រូបភាពទី 3
+    ];
+    const FULL_LETTER =
+`ជូនចំពោះមនុស្សជាទីស្រឡាញ់របស់បង,
+
+អរគុណអូនខ្លាំងណាស់ដែលតែងតែនៅក្បែរ និងផ្តល់កម្លាំងចិត្តដល់បង។
+ចូលឆ្នាំ 2027 នេះ បងសូមជូនពរឱ្យអូនមានសុខភាពល្អ ជោគជ័យគ្រប់ភារកិច្ច និងសប្បាយចិត្តជារៀងរាល់ថ្ងៃ។
+
+ស្រឡាញ់អូនជានិច្ច ❤️`;
+
+    // ====== LOCK LOGIC ======
+    let entered = "";
+    const dotsEl = document.getElementById("dots");
+    const keypadEl = document.getElementById("keypad");
+    const errEl = document.getElementById("err");
+
+    function renderDots() {
+      dotsEl.innerHTML = "";
+      for (let i = 0; i < PIN.length; i++) {
+        const d = document.createElement("div");
+        d.className = "dot" + (i < entered.length ? " filled" : "");
+        dotsEl.appendChild(d);
       }
     }
-    function loop() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter(p => p.life > 0);
-      for (const p of particles) {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life--;
-        ctx.globalAlpha = Math.max(0, p.life / 70);
-        ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
-      }
-      requestAnimationFrame(loop);
+
+    function renderKeypad() {
+      const keys = ["1","2","3","4","5","6","7","8","9","C","0","⌫"];
+      keypadEl.innerHTML = "";
+      keys.forEach(k => {
+        const b = document.createElement("button");
+        b.className = "key";
+        b.textContent = k;
+        b.onclick = () => pressKey(k);
+        keypadEl.appendChild(b);
+      });
     }
-    setInterval(launchBurst, 1500); loop();
+
+    function pressKey(k) {
+      errEl.textContent = "";
+      if (k === "C") entered = "";
+      else if (k === "⌫") entered = entered.slice(0, -1);
+      else if (entered.length < PIN.length) entered += k;
+      renderDots();
+
+      if (entered.length === PIN.length) {
+        if (entered === PIN) {
+          openView("menu");
+        } else {
+          errEl.textContent = "លេខសម្ងាត់មិនត្រឹមត្រូវទេ (សាក 2027)";
+          setTimeout(() => { entered = ""; renderDots(); }, 500);
+        }
+      }
+    }
+
+    function openView(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (id === "letter") startTypewriter();
+    }
+
+    // Music list
+    const trackListEl = document.getElementById("trackList");
+    TRACKS.forEach((name, idx) => {
+      const row = document.createElement("div");
+      row.className = "track";
+      row.innerHTML = `<span>${name}</span><span>▶</span>`;
+      row.onclick = () => {
+        document.querySelectorAll(".track").forEach(t => t.classList.remove("active"));
+        row.classList.add("active");
+        document.getElementById("nowPlaying").textContent = "កំពុងជ្រើស៖ " + name;
+      };
+      trackListEl.appendChild(row);
+    });
+
+    // Typewriter letter
+    let typingTimer = null;
+    function startTypewriter() {
+      clearInterval(typingTimer);
+      const box = document.getElementById("letterText");
+      box.textContent = "";
+      let i = 0;
+      typingTimer = setInterval(() => {
+        box.textContent += FULL_LETTER[i] || "";
+        i++;
+        if (i >= FULL_LETTER.length) clearInterval(typingTimer);
+      }, 28);
+    }
+
+    // Gallery
+    let photoIdx = 0;
+    function showPhoto() {
+      const img = document.getElementById("slideImg");
+      const fb = document.getElementById("slideFallback");
+      const url = PHOTOS[photoIdx];
+      document.getElementById("photoCounter").textContent = `${photoIdx + 1} / ${PHOTOS.length}`;
+      if (url) {
+        img.src = url;
+        img.style.display = "block";
+        fb.style.display = "none";
+      } else {
+        img.style.display = "none";
+        fb.style.display = "block";
+      }
+    }
+    function nextPhoto() { photoIdx = (photoIdx + 1) % PHOTOS.length; showPhoto(); }
+    function prevPhoto() { photoIdx = (photoIdx - 1 + PHOTOS.length) % PHOTOS.length; showPhoto(); }
+
+    renderDots();
+    renderKeypad();
+    showPhoto();
   </script>
 </body>
 </html>
