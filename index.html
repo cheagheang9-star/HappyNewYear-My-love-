@@ -9,83 +9,159 @@
     body {
       min-height: 100vh;
       font-family: system-ui, -apple-system, sans-serif;
-      background: linear-gradient(160deg, #ffe4ec, #fff5f8 55%, #fce7f3);
-      color: #4a152b;
+      background: radial-gradient(circle at 50% 18%, #581c87 0%, #3b0764 36%, #4c0519 72%, #090510 100%);
+      color: #fff1f5;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       overflow-x: hidden;
+      position: relative;
     }
+
+    /* Night sky + fireworks + hearts canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* City skyline silhouette */
+    .cityscape {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 150px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.92;
+      filter: drop-shadow(0 -6px 24px rgba(244, 63, 94, 0.22));
+    }
+    .cityscape svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     .app {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 420px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(24, 10, 38, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: 28px;
       padding: 22px;
-      box-shadow: 0 20px 50px rgba(219, 39, 119, 0.16);
-      border: 1px solid #fbcfe8;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(251, 113, 133, 0.28);
+      border: 1px solid rgba(216, 180, 254, 0.28);
     }
+
     .screen { display: none; }
     .screen.active { display: block; animation: fade .3s ease; }
-    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
 
     /* Lock screen */
-    .heart-top { text-align: center; font-size: 32px; margin-bottom: 8px; }
+    .heart-top {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.7));
+    }
     .avatar-box {
       width: 112px; height: 112px; margin: 0 auto 12px;
-      border-radius: 22px; overflow: hidden; border: 3px solid #f472b6;
-      background: #fce7f3; display: flex; align-items: center; justify-content: center;
+      border-radius: 22px; overflow: hidden;
+      border: 3px solid rgba(244, 114, 182, 0.85);
+      background: rgba(88, 28, 135, 0.55);
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.35);
+      display: flex; align-items: center; justify-content: center;
       font-size: 42px;
     }
     .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
-    .hint { text-align: center; font-size: 13px; color: #9d174d; margin-bottom: 10px; }
+    .hint { text-align: center; font-size: 13px; color: #fbcfe8; margin-bottom: 10px; }
     .dots { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
-    .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #ec4899; background: transparent; }
-    .dot.filled { background: #ec4899; }
+    .dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid #fb7185; background: transparent;
+      transition: .15s;
+    }
+    .dot.filled {
+      background: #f43f5e;
+      box-shadow: 0 0 10px #fb7185;
+    }
     .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .key {
-      padding: 14px 0; border-radius: 16px; border: none;
-      background: #fdf2f8; color: #831843; font-size: 19px; font-weight: 700;
+      padding: 14px 0; border-radius: 16px;
+      border: 1px solid rgba(244, 114, 182, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff1f5; font-size: 19px; font-weight: 700;
       cursor: pointer; transition: .15s;
     }
-    .key:active { transform: scale(.95); background: #fbcfe8; }
-    .err { text-align: center; color: #e11d48; font-size: 13px; min-height: 20px; margin-top: 8px; }
+    .key:hover { background: rgba(225, 29, 72, 0.25); }
+    .key:active { transform: scale(.95); background: rgba(192, 38, 211, 0.4); }
+    .err { text-align: center; color: #fda4af; font-size: 13px; min-height: 20px; margin-top: 8px; }
 
     /* Menu */
-    .title { text-align: center; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
-    .sub { text-align: center; font-size: 13px; color: #9d174d; margin-bottom: 16px; }
+    .title { text-align: center; font-size: 20px; font-weight: 800; margin-bottom: 4px; color: #fde047; }
+    .sub { text-align: center; font-size: 13px; color: #f5d0fe; margin-bottom: 16px; }
     .grid-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .menu-card {
-      background: #fff0f6; border: 1.5px solid #f9a8d4; border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(244, 114, 182, 0.35);
+      border-radius: 20px;
       padding: 20px 12px; text-align: center; cursor: pointer; font-weight: 700;
+      transition: .2s;
+    }
+    .menu-card:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(145deg, rgba(147, 51, 234, 0.32), rgba(225, 29, 72, 0.32));
     }
     .menu-card span { display: block; font-size: 30px; margin-bottom: 6px; }
 
     /* Top bar inside views */
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .btn-back {
-      border: none; background: #fce7f3; color: #9d174d;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(190, 24, 93, 0.32);
+      color: #fff1f5;
       padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer;
     }
 
     /* Music */
     .track {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px; border-radius: 14px; background: #fdf2f8; margin-bottom: 8px; cursor: pointer;
+      padding: 12px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(244, 114, 182, 0.2);
+      margin-bottom: 8px; cursor: pointer;
     }
-    .track.active { background: #fbcfe8; font-weight: 700; }
+    .track.active {
+      background: linear-gradient(90deg, rgba(147, 51, 234, 0.45), rgba(225, 29, 72, 0.45));
+      font-weight: 700;
+    }
 
     /* Letter */
     .letter-box {
-      background: #fff9fb; border: 1px solid #f9a8d4; border-radius: 18px;
-      padding: 18px; min-height: 210px; line-height: 1.85; font-size: 15px; white-space: pre-line;
+      background: rgba(15, 6, 26, 0.55);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 18px;
+      padding: 18px; min-height: 210px; line-height: 1.85; font-size: 15px;
+      white-space: pre-line; color: #ffe4e6;
     }
 
     /* Gallery */
     .photo-stage {
       position: relative; border-radius: 18px; overflow: hidden;
-      background: #fce7f3; aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
+      background: rgba(88, 28, 135, 0.35);
+      border: 1px solid rgba(244, 114, 182, 0.3);
+      aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
     }
     .photo-stage img { width: 100%; height: 100%; object-fit: cover; }
     .nav-row { display: flex; justify-content: space-between; margin-top: 12px; }
@@ -94,7 +170,8 @@
     .cake-wrap { text-align: center; padding: 14px 0; }
     .cake {
       width: 170px; height: 130px; margin: 16px auto; border-radius: 20px;
-      background: linear-gradient(135deg, #f472b6, #fb7185);
+      background: linear-gradient(135deg, #9333ea, #e11d48);
+      box-shadow: 0 0 28px rgba(225, 29, 72, 0.45);
       display: flex; align-items: center; justify-content: center; color: #fff; font-size: 46px;
       animation: spinCake 7s linear infinite;
     }
@@ -102,12 +179,32 @@
   </style>
 </head>
 <body>
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Night City Skyline -->
+  <div class="cityscape" aria-hidden="true">
+    <svg viewBox="0 0 1200 180" preserveAspectRatio="none">
+      <path fill="#0c0514" d="M0 180V115h45V82h38v40h28V64h54v58h24V92h44v32h32V46h62v78h22V86h46v38h35V55h58v69h28V78h48v46h32V38h68v86h26V94h44v30h34V68h58v56h38V96h42v84z"/>
+      <g fill="#fde047" opacity="0.55">
+        <rect x="56" y="94" width="5" height="7" rx="1"/><rect x="68" y="106" width="5" height="7" rx="1"/>
+        <rect x="128" y="78" width="6" height="8" rx="1"/><rect x="144" y="92" width="6" height="8" rx="1"/>
+        <rect x="336" y="64" width="6" height="8" rx="1"/><rect x="352" y="80" width="6" height="8" rx="1"/>
+        <rect x="468" y="72" width="5" height="7" rx="1"/><rect x="484" y="90" width="5" height="7" rx="1"/>
+        <rect x="742" y="56" width="6" height="8" rx="1"/><rect x="758" y="74" width="6" height="8" rx="1"/>
+        <rect x="932" y="82" width="6" height="7" rx="1"/><rect x="954" y="98" width="6" height="7" rx="1"/>
+      </g>
+      <g fill="#fb7185" opacity="0.5">
+        <rect x="136" y="106" width="6" height="7" rx="1"/><rect x="344" y="98" width="6" height="7" rx="1"/>
+        <rect x="750" y="92" width="6" height="7" rx="1"/><rect x="1084" y="108" width="6" height="7" rx="1"/>
+      </g>
+    </svg>
+  </div>
+
   <div class="app">
     <!-- 1. LOCK SCREEN -->
     <section id="lock" class="screen active">
       <div class="heart-top">💗</div>
       <div class="avatar-box">
-        <!-- ដាក់ Link រូបមិត្តស្រីត្រង់ src="" បើចង់បាន -->
         <img id="lockImg" src="" alt="" onerror="this.style.display='none'; this.parentNode.textContent='🥰';" />
       </div>
       <div class="hint">ពាក្យសម្ងាត់ (Hint): <strong>2027</strong></div>
@@ -135,7 +232,7 @@
         <strong>បញ្ជីបទចម្រៀង</strong>
       </div>
       <div id="trackList"></div>
-      <p style="font-size:12px; color:#9d174d; margin-top:10px;" id="nowPlaying">ជ្រើសរើសបទចម្រៀងដើម្បីមើលចំណងជើង</p>
+      <p style="font-size:12px; color:#fbcfe8; margin-top:10px;" id="nowPlaying">ជ្រើសរើសបទចម្រៀងដើម្បីមើលចំណងជើង</p>
     </section>
 
     <!-- 4. LETTER -->
@@ -175,7 +272,7 @@
       <div class="cake-wrap">
         <div class="cake">🎂</div>
         <h3>Happy New Year 2027 ❤️</h3>
-        <p style="margin-top:8px; font-size:14px; line-height:1.7;">
+        <p style="margin-top:8px; font-size:14px; line-height:1.7; color:#ffe4e6;">
           សូមឱ្យឆ្នាំថ្មីនេះ នាំមកនូវស្នាមញញឹម សុខភាពល្អ និងក្តីស្រឡាញ់កាន់តែជ្រាលជ្រៅសម្រាប់យើងទាំងពីរ។
         </p>
       </div>
@@ -190,11 +287,7 @@
       "បទទី ២ — នៅក្បែរអូនជានិច្ច",
       "បទទី ៣ — 2027 ជាមួយគ្នា"
     ];
-    const PHOTOS = [
-      "", // ដាក់ URL រូបភាពទី 1
-      "", // ដាក់ URL រូបភាពទី 2
-      ""  // ដាក់ URL រូបភាពទី 3
-    ];
+    const PHOTOS = ["", "", ""];
     const FULL_LETTER =
 `ជូនចំពោះមនុស្សជាទីស្រឡាញ់របស់បង,
 
@@ -202,6 +295,105 @@
 ចូលឆ្នាំ 2027 នេះ បងសូមជូនពរឱ្យអូនមានសុខភាពល្អ ជោគជ័យគ្រប់ភារកិច្ច និងសប្បាយចិត្តជារៀងរាល់ថ្ងៃ។
 
 ស្រឡាញ់អូនជានិច្ច ❤️`;
+
+    // ====== BACKGROUND: FIREWORKS + FLOATING HEARTS ======
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    let sparks = [];
+    let hearts = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const fireworkColors = ["#fde047", "#fb7185", "#e879f9", "#f43f5e", "#c084fc", "#fda4af"];
+
+    function spawnFirework() {
+      const cx = Math.random() * canvas.width;
+      const cy = Math.random() * canvas.height * 0.48 + 36;
+      const count = 36;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = 1.8 + Math.random() * 3.8;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 68 + Math.random() * 22,
+          maxLife: 90,
+          color: fireworkColors[i % fireworkColors.length]
+        });
+      }
+    }
+
+    function spawnHeart() {
+      hearts.push({
+        x: Math.random() * canvas.width,
+        y: canvas.height + 24,
+        size: 13 + Math.random() * 13,
+        vy: 0.75 + Math.random() * 1.15,
+        swayOffset: Math.random() * Math.PI * 2,
+        alpha: 0.35 + Math.random() * 0.45,
+        color: Math.random() > 0.5 ? "#fb7185" : "#d946ef"
+      });
+    }
+
+    function drawHeart(x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.translate(x, y);
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.35);
+      ctx.bezierCurveTo(-size * 0.65, -size * 0.25, -size * 1.1, size * 0.55, 0, size * 1.25);
+      ctx.bezierCurveTo(size * 1.1, size * 0.55, size * 0.65, -size * 0.25, 0, size * 0.35);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let tick = 0;
+    function animateBg() {
+      ctx.fillStyle = "rgba(18, 6, 32, 0.22)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Fireworks
+      sparks = sparks.filter(p => p.life > 0);
+      for (const p of sparks) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.99;
+        p.life--;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Hearts rising one by one
+      tick++;
+      hearts = hearts.filter(h => h.y > -40);
+      for (const h of hearts) {
+        h.y -= h.vy;
+        const swayX = h.x + Math.sin(tick * 0.03 + h.swayOffset) * 14;
+        drawHeart(swayX, h.y, h.size, h.color, h.alpha);
+      }
+
+      requestAnimationFrame(animateBg);
+    }
+
+    spawnFirework();
+    spawnHeart();
+    setInterval(spawnFirework, 1250);
+    setInterval(spawnHeart, 950);
+    animateBg();
 
     // ====== LOCK LOGIC ======
     let entered = "";
@@ -239,6 +431,7 @@
 
       if (entered.length === PIN.length) {
         if (entered === PIN) {
+          for (let i = 0; i < 3; i++) setTimeout(spawnFirework, i * 220);
           openView("menu");
         } else {
           errEl.textContent = "លេខសម្ងាត់មិនត្រឹមត្រូវទេ (សាក 2027)";
@@ -255,7 +448,7 @@
 
     // Music list
     const trackListEl = document.getElementById("trackList");
-    TRACKS.forEach((name, idx) => {
+    TRACKS.forEach((name) => {
       const row = document.createElement("div");
       row.className = "track";
       row.innerHTML = `<span>${name}</span><span>▶</span>`;
